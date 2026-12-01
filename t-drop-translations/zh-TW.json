@@ -957,7 +957,11 @@
     "copiedLower": "已複製小寫文字！",
     "copiedTitle": "已複製首字母大寫文字！",
     "copiedCamel": "已複製 camelCase 文字！",
-    "copiedClean": "已清理空格並複製文字！"
+    "copiedClean": "已清理空格並複製文字！",
+    "sentenceTip": "轉為句首大寫並複製",
+    "boldTip": "套用粗體（適用於聊天和社群貼文）並複製",
+    "copiedSentence": "已複製為句首大寫!",
+    "copiedBold": "已複製為粗體!"
   },
   "stats": {
     "chars": "字元",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "圓角",
     "corner_soft": "圓角",
     "corner_sharp": "直角"
+  },
+  "sensitive": {
+    "group": "敏感資料",
+    "maskTitle": "隱藏卡片上的機密",
+    "maskDesc": "權杖、API 金鑰、私鑰和卡號會顯示為 ••••，直到你按一下「顯示」。複製與貼上仍會使用原始內容。",
+    "eraseTitle": "自動刪除機密",
+    "eraseDesc": "含有機密的未固定項目，會在你複製後經過所選時間刪除。",
+    "eraseNever": "永不",
+    "eraseMinutes": "{n} 分鐘",
+    "eraseHour": "1 小時",
+    "badge": "機密 · {kind}",
+    "show": "顯示",
+    "hide": "隱藏"
+  },
+  "chips": {
+    "group": "快速複製",
+    "copyTip": "複製{kind}：{value}",
+    "otp": "驗證碼",
+    "email": "電子郵件",
+    "phone": "電話號碼",
+    "url": "連結"
+  },
+  "pinFolders": {
+    "bar": "已固定資料夾",
+    "all": "全部",
+    "new": "新增資料夾",
+    "namePlaceholder": "資料夾名稱",
+    "delete": "刪除資料夾",
+    "deleteConfirm": "再按一次刪除資料夾（已固定項目會保留）",
+    "deleteShort": "刪除?",
+    "moveTo": "資料夾"
   }
 }

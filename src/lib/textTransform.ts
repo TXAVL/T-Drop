@@ -67,3 +67,44 @@ export function getTextStats(text: string): TextStats {
     lines
   }
 }
+
+/**
+ * Sentence case: lower-case everything, then capitalize the first letter of the text
+ * and of every sentence (after . ! ? … followed by space, and after each line break).
+ */
+export function toSentenceCase(text: string): string {
+  const lower = text.toLocaleLowerCase()
+  return lower.replace(/(^\s*|[.!?…]\s+|\n\s*)(\p{L})/gu, (_m, lead: string, ch: string) => lead + ch.toLocaleUpperCase())
+}
+
+const BOLD_UPPER = 0x1d400
+const BOLD_LOWER = 0x1d41a
+const BOLD_DIGIT = 0x1d7ce
+
+/**
+ * "Bold" for places without formatting (chat, social posts): Latin letters and digits become
+ * Mathematical Bold characters. Text is decomposed first so accents (Vietnamese and others)
+ * stay on the bold letter as combining marks; anything else is left as it is.
+ */
+export function toBoldUnicode(text: string): string {
+  let out = ''
+  for (const ch of text.normalize('NFD')) {
+    const c = ch.codePointAt(0)!
+    if (c >= 65 && c <= 90) out += String.fromCodePoint(BOLD_UPPER + c - 65)
+    else if (c >= 97 && c <= 122) out += String.fromCodePoint(BOLD_LOWER + c - 97)
+    else if (c >= 48 && c <= 57) out += String.fromCodePoint(BOLD_DIGIT + c - 48)
+    else out += ch
+  }
+  return out
+}
+
+/** The next case in the card's Aa cycle: UPPER → lower → Sentence → Title → UPPER. */
+export function nextCase(text: string): string {
+  const upper = toUpper(text)
+  const lower = toLower(text)
+  if (upper === lower) return text
+  if (text === upper) return lower
+  if (text === lower) return toSentenceCase(text)
+  if (text === toSentenceCase(text)) return toTitleCase(text)
+  return upper
+}

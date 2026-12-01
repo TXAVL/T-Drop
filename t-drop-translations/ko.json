@@ -957,7 +957,11 @@
     "copiedLower": "소문자 텍스트를 복사했어요!",
     "copiedTitle": "단어별 대문자 텍스트를 복사했어요!",
     "copiedCamel": "camelCase 텍스트를 복사했어요!",
-    "copiedClean": "공백을 정리하고 복사했어요!"
+    "copiedClean": "공백을 정리하고 복사했어요!",
+    "sentenceTip": "문장형으로 바꾸고 복사",
+    "boldTip": "굵게 만들고 복사",
+    "copiedSentence": "문장형으로 복사 완료!",
+    "copiedBold": "굵게 복사 완료!"
   },
   "stats": {
     "chars": "자",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "둥글게",
     "corner_soft": "부드럽게",
     "corner_sharp": "각지게"
+  },
+  "sensitive": {
+    "group": "민감 데이터",
+    "maskTitle": "비밀 숨기기",
+    "maskDesc": "토큰, API 키, 개인 키, 카드 번호는 •••• 로 표시됩니다. 보이기 클릭 시 실제 내용이 표시됩니다. 복사·붙여넣기는 실제 텍스트를 사용합니다.",
+    "eraseTitle": "비밀 자동 삭제",
+    "eraseDesc": "고정되지 않은 항목에 비밀이 포함되면 복사 후 일정 시간 뒤 삭제됩니다.",
+    "eraseNever": "없음",
+    "eraseMinutes": "{n} 분",
+    "eraseHour": "1시간",
+    "badge": "비밀 · {kind}",
+    "show": "보이기",
+    "hide": "숨기기"
+  },
+  "chips": {
+    "group": "빠른 복사",
+    "copyTip": "복사 {kind}: {value}",
+    "otp": "코드",
+    "email": "이메일",
+    "phone": "전화번호",
+    "url": "링크"
+  },
+  "pinFolders": {
+    "bar": "고정 폴더",
+    "all": "전체",
+    "new": "새 폴더",
+    "namePlaceholder": "폴더 이름",
+    "delete": "폴더 삭제",
+    "deleteConfirm": "다시 클릭해 폴더를 삭제합니다 (고정 항목은 유지)",
+    "deleteShort": "삭제?",
+    "moveTo": "폴더"
   }
 }

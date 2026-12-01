@@ -20,6 +20,7 @@ import { ThemeStudioCard } from './ThemeStudioCard'
 import { AppearanceExtrasCard } from './AppearanceExtrasCard'
 import { getThemePalette } from '../lib/theme'
 import { AppFilterSettingCard, ImageViewerSettingCard } from './AppFilterAndViewerCards'
+import { SensitiveGuardCard } from './SensitiveGuardCard'
 import { SlideCommit } from './SlideCommit'
 import { WakeSlider } from './WakeSlider'
 import { playDialTickSound, playToggleSound, playButtonClickSound } from '../lib/soundEffects'
@@ -656,7 +657,7 @@ export function Settings({
               justifyContent: 'space-between'
             }}>
               <span>{t('license.expiresAt')} <strong>{expiryText(settings.licenseExpiresAt)}</strong></span>
-              <span>{t('license.duration')} <strong style={{ color: '#fff' }}>{countdownStr || t('license.daysCount', { days: daysLeft ?? 0 })}</strong></span>
+              <span>{t('license.duration')} <strong style={{ color: 'var(--text-primary)' }}>{countdownStr || t('license.daysCount', { days: daysLeft ?? 0 })}</strong></span>
             </div>
           )}
 
@@ -665,14 +666,14 @@ export function Settings({
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              background: 'rgba(0, 0, 0, 0.3)',
+              background: 'var(--bg-chip)',
               border: '1px solid rgba(255, 255, 255, 0.08)',
               borderRadius: 8,
               padding: '5px 10px',
               marginTop: 6
             }}>
-              <span style={{ fontSize: 11, color: 'rgba(255, 255, 255, 0.55)' }}>
-                {t('license.machineId')} <strong style={{ color: '#fff', letterSpacing: '0.05em' }}>{deviceInfo.hwHash}</strong>
+              <span style={{ fontSize: 11, color: 'var(--text-tertiary)' }}>
+                {t('license.machineId')} <strong style={{ color: 'var(--text-primary)', letterSpacing: '0.05em' }}>{deviceInfo.hwHash}</strong>
               </span>
               <button
                 type="button"
@@ -872,9 +873,9 @@ export function Settings({
               fontSize: 11,
               fontWeight: 550,
               justifyContent: 'center',
-              background: 'rgba(255, 255, 255, 0.05)',
+              background: 'var(--bg-chip)',
               border: '1px solid rgba(255, 255, 255, 0.12)',
-              color: 'rgba(255, 255, 255, 0.85)',
+              color: 'var(--text-secondary)',
               marginTop: 6
             }}
             onClick={handleOpenLogsModal}
@@ -956,14 +957,14 @@ export function Settings({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                background: 'rgba(0, 0, 0, 0.3)',
+                background: 'var(--bg-chip)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
                 borderRadius: 8,
                 padding: '4px 8px',
                 marginTop: 'auto'
               }}>
-                <span style={{ fontSize: 10.5, color: 'rgba(255, 255, 255, 0.55)' }}>
-                  {t('license.machineId')} <strong style={{ color: '#fff', letterSpacing: '0.04em' }}>{deviceInfo.hwHash}</strong>
+                <span style={{ fontSize: 10.5, color: 'var(--text-tertiary)' }}>
+                  {t('license.machineId')} <strong style={{ color: 'var(--text-primary)', letterSpacing: '0.04em' }}>{deviceInfo.hwHash}</strong>
                 </span>
                 <button
                   type="button"
@@ -1126,9 +1127,9 @@ export function Settings({
                 fontSize: 10.5,
                 fontWeight: 500,
                 justifyContent: 'center',
-                background: 'rgba(255, 255, 255, 0.05)',
+                background: 'var(--bg-chip)',
                 border: '1px solid rgba(255, 255, 255, 0.1)',
-                color: 'rgba(255, 255, 255, 0.85)',
+                color: 'var(--text-secondary)',
                 marginTop: 'auto'
               }}
               onClick={handleOpenLogsModal}
@@ -2240,6 +2241,13 @@ export function Settings({
                 onChangeList={(appFilterList) => patch({ appFilterList })}
               />
 
+              <SensitiveGuardCard
+                cardClass="settings-shelf-card"
+                maskToggle={<Toggle checked={settings.sensitiveMask ?? true} onChange={(v) => patch({ sensitiveMask: v })} />}
+                eraseMinutes={settings.sensitiveEraseMinutes ?? 0}
+                onChangeErase={(sensitiveEraseMinutes) => patch({ sensitiveEraseMinutes })}
+              />
+
               <ImageViewerSettingCard
                 cardClass="settings-shelf-card"
                 viewerApp={settings.imageViewerApp ?? ''}
@@ -2437,7 +2445,7 @@ export function Settings({
               <div className="settings-shelf-card placement-card position-col">
                 <div className="shelf-card-top">
                   <div className="setting-group-label">{t('groups.placement') || 'PLACEMENT'}</div>
-                  <div className="setting-title" style={{ color: '#ffffff' }}>{t('position.edgePlacementTitle')}</div>
+                  <div className="setting-title" style={{ color: 'var(--text-primary)' }}>{t('position.edgePlacementTitle')}</div>
                   <div className="setting-desc">{t('position.edgePlacementDesc')}</div>
                 </div>
                 <div className="shelf-card-bottom">
@@ -3137,6 +3145,13 @@ export function Settings({
                     onChangeList={(appFilterList) => patch({ appFilterList })}
                   />
 
+                  <SensitiveGuardCard
+                    cardClass="setting-card"
+                    maskToggle={<Toggle checked={settings.sensitiveMask ?? true} onChange={(v) => patch({ sensitiveMask: v })} />}
+                    eraseMinutes={settings.sensitiveEraseMinutes ?? 0}
+                    onChangeErase={(sensitiveEraseMinutes) => patch({ sensitiveEraseMinutes })}
+                  />
+
                   <ImageViewerSettingCard
                     cardClass="setting-card"
                     viewerApp={settings.imageViewerApp ?? ''}
@@ -3755,7 +3770,7 @@ export function Settings({
                               <div style={{ height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <LogoIndicatorIcon fillColor="#ffffff" size={30} />
                               </div>
-                              <div style={{ fontSize: 12, fontWeight: 600, color: '#ffffff' }}>{t('appearance.logoStyle')}</div>
+                              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}>{t('appearance.logoStyle')}</div>
                             </div>
 
                             {/* Tick Card */}
@@ -3781,7 +3796,7 @@ export function Settings({
                               <div style={{ height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <TickIndicatorIcon fillColor="#ffffff" size={30} />
                               </div>
-                              <div style={{ fontSize: 12, fontWeight: 600, color: '#ffffff' }}>{t('appearance.tickStyle')}</div>
+                              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}>{t('appearance.tickStyle')}</div>
                             </div>
 
                             {/* Copy Card */}
@@ -3807,7 +3822,7 @@ export function Settings({
                               <div style={{ height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <CopyIndicatorIcon fillColor="#ffffff" size={30} />
                               </div>
-                              <div style={{ fontSize: 12, fontWeight: 600, color: '#ffffff' }}>{t('appearance.copyStyle')}</div>
+                              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}>{t('appearance.copyStyle')}</div>
                             </div>
 
                             {/* Sparkle Card */}
@@ -3833,7 +3848,7 @@ export function Settings({
                               <div style={{ height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <SparkleIndicatorIcon fillColor="#ffffff" size={30} />
                               </div>
-                              <div style={{ fontSize: 12, fontWeight: 600, color: '#ffffff' }}>{t('appearance.sparkleStyle')}</div>
+                              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text-primary)' }}>{t('appearance.sparkleStyle')}</div>
                             </div>
                           </div>
                         </motion.div>
@@ -4099,9 +4114,9 @@ function LanguageDropdown({ direction = 'down', compact = false }: { direction?:
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          background: isOpen ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-          color: '#ffffff',
-          border: isOpen ? '1px solid rgba(255, 255, 255, 0.22)' : '1px solid rgba(255, 255, 255, 0.12)',
+          background: isOpen ? 'var(--bg-card-hover)' : 'var(--bg-chip)',
+          color: 'var(--text-primary)',
+          border: isOpen ? '1px solid var(--edge-strong)' : '1px solid var(--edge-light)',
           borderRadius: compact ? 8 : 10,
           padding: compact ? '0 10px' : '8px 12px',
           fontSize: compact ? 11.5 : 12.5,
@@ -4116,7 +4131,7 @@ function LanguageDropdown({ direction = 'down', compact = false }: { direction?:
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
-          style={{ display: 'flex', alignItems: 'center', color: 'rgba(255, 255, 255, 0.6)' }}
+          style={{ display: 'flex', alignItems: 'center', color: 'var(--text-tertiary)' }}
         >
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="m6 9 6 6 6-6"/>
@@ -4140,11 +4155,11 @@ function LanguageDropdown({ direction = 'down', compact = false }: { direction?:
               right: 0,
               maxHeight: direction === 'up' ? (compact ? 88 : 140) : 220,
               overflowY: 'auto',
-              background: '#161618',
-              border: '1px solid rgba(255, 255, 255, 0.18)',
+              background: 'var(--bg-1)',
+              border: '1px solid var(--edge-strong)',
               borderRadius: 10,
               padding: '4px',
-              boxShadow: '0 16px 36px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08)',
+              boxShadow: '0 16px 36px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--edge-light)',
               zIndex: 1000,
               scrollbarWidth: 'thin'
             }}
@@ -4168,8 +4183,8 @@ function LanguageDropdown({ direction = 'down', compact = false }: { direction?:
                     justifyContent: 'space-between',
                     padding: compact ? '5px 8px' : '7px 10px',
                     borderRadius: 7,
-                    background: active ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
-                    color: active ? '#ffffff' : 'rgba(255, 255, 255, 0.8)',
+                    background: active ? 'var(--bg-card-hover)' : 'transparent',
+                    color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                     fontSize: compact ? 11.5 : 12,
                     fontWeight: active ? 600 : 400,
                     border: 'none',
@@ -4178,7 +4193,7 @@ function LanguageDropdown({ direction = 'down', compact = false }: { direction?:
                     transition: 'background 0.12s ease'
                   }}
                   onMouseEnter={(e) => {
-                    if (!active) e.currentTarget.style.background = 'rgba(255, 255, 255, 0.07)'
+                    if (!active) e.currentTarget.style.background = 'var(--bg-card-hover)'
                   }}
                   onMouseLeave={(e) => {
                     if (!active) e.currentTarget.style.background = 'transparent'

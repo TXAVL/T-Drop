@@ -957,7 +957,11 @@
     "copiedLower": "Testo in minuscolo copiato!",
     "copiedTitle": "Testo con Iniziali Maiuscole copiato!",
     "copiedCamel": "Testo in camelCase copiato!",
-    "copiedClean": "Spazi puliti e testo copiato!"
+    "copiedClean": "Spazi puliti e testo copiato!",
+    "sentenceTip": "Converti con iniziale maiuscola e copia",
+    "boldTip": "Rendi grassetto (funziona in chat e social) e copia",
+    "copiedSentence": "Copiato con iniziale maiuscola!",
+    "copiedBold": "Copiato in grassetto!"
   },
   "stats": {
     "chars": "caratt.",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "Arrotondato",
     "corner_soft": "Arrotondati",
     "corner_sharp": "Spigolosi"
+  },
+  "sensitive": {
+    "group": "DATI SENSIBILI",
+    "maskTitle": "Nascondi dati segreti sulle schede",
+    "maskDesc": "Token, chiavi API, chiavi private e numeri di carte vengono mostrati come •••• finché non fai clic su Mostra. La copia e il incolla useranno comunque il testo reale.",
+    "eraseTitle": "Elimina automaticamente i dati segreti",
+    "eraseDesc": "Gli elementi non bloccati contenenti dati segreti vengono eliminati dopo questo intervallo di tempo dalla copia.",
+    "eraseNever": "Mai",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 ora",
+    "badge": "Segreto · {kind}",
+    "show": "Mostra",
+    "hide": "Nascondi"
+  },
+  "chips": {
+    "group": "Copia rapida",
+    "copyTip": "Copia {kind}: {value}",
+    "otp": "codice",
+    "email": "email",
+    "phone": "numero di telefono",
+    "url": "link"
+  },
+  "pinFolders": {
+    "bar": "Cartelle bloccate",
+    "all": "Tutti",
+    "new": "Nuova cartella",
+    "namePlaceholder": "Nome cartella",
+    "delete": "Elimina cartella",
+    "deleteConfirm": "Fai di nuovo clic per eliminare la cartella (gli elementi bloccati restano)",
+    "deleteShort": "Elimina?",
+    "moveTo": "Cartella"
   }
 }

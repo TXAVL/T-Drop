@@ -267,7 +267,11 @@
     "copiedLower": "Tekst in kleine letters gekopieerd!",
     "copiedTitle": "Tekst met Elk Woord Hoofdletter gekopieerd!",
     "copiedCamel": "Tekst in camelCase gekopieerd!",
-    "copiedClean": "Spaties opgeschoond en tekst gekopieerd!"
+    "copiedClean": "Spaties opgeschoond en tekst gekopieerd!",
+    "sentenceTip": "Omzetten naar zinshoofdletters en kopiëren",
+    "boldTip": "Vet maken (werkt in chats en socialmediaberichten) en kopiëren",
+    "copiedSentence": "Gekopieerd met zinshoofdletters!",
+    "copiedBold": "Vet gekopieerd!"
   },
   "stats": {
     "chars": "tekens",
@@ -587,5 +591,36 @@
     "corner_rounded": "Rond",
     "corner_soft": "Zacht",
     "corner_sharp": "Hoekig"
+  },
+  "sensitive": {
+    "group": "GEVOELIGE GEGEVENS",
+    "maskTitle": "Geheimen verbergen op kaarten",
+    "maskDesc": "Tokens, API-sleutels, privésleutels en kaartnummers worden weergegeven als •••• totdat je op Weergeven klikt. Kopiëren en plakken gebruiken nog steeds de echte tekst.",
+    "eraseTitle": "Geheimen automatisch wissen",
+    "eraseDesc": "Niet-vastgezette items met een geheim worden na deze tijd verwijderd, gerekend vanaf het moment waarop je ze kopieert.",
+    "eraseNever": "Nooit",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 uur",
+    "badge": "Geheim · {kind}",
+    "show": "Weergeven",
+    "hide": "Verbergen"
+  },
+  "chips": {
+    "group": "Snel kopiëren",
+    "copyTip": "Kopieer {kind}: {value}",
+    "otp": "code",
+    "email": "e‑mail",
+    "phone": "telefoonnummer",
+    "url": "link"
+  },
+  "pinFolders": {
+    "bar": "Vastgezette mappen",
+    "all": "Alle",
+    "new": "Nieuwe map",
+    "namePlaceholder": "Mapnaam",
+    "delete": "Map verwijderen",
+    "deleteConfirm": "Klik nogmaals om de map te verwijderen (vastgezette items blijven)",
+    "deleteShort": "Verwijderen?",
+    "moveTo": "Map"
   }
 }

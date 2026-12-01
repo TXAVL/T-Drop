@@ -957,7 +957,11 @@
     "copiedLower": "小文字のテキストをコピーしました！",
     "copiedTitle": "先頭のみ大文字のテキストをコピーしました！",
     "copiedCamel": "camelCaseのテキストをコピーしました！",
-    "copiedClean": "スペースを整理してコピーしました！"
+    "copiedClean": "スペースを整理してコピーしました！",
+    "sentenceTip": "文頭を大文字にしてコピー",
+    "boldTip": "太字にしてコピー（チャットやSNSで有効）",
+    "copiedSentence": "文頭大文字でコピーしました！",
+    "copiedBold": "太字でコピーしました！"
   },
   "stats": {
     "chars": "文字",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "丸み",
     "corner_soft": "角丸",
     "corner_sharp": "四角"
+  },
+  "sensitive": {
+    "group": "機密データ",
+    "maskTitle": "カード上の秘密情報を隠す",
+    "maskDesc": "トークン、APIキー、秘密鍵、カード番号は「表示」をクリックするまで •••• で表示されます。コピーや貼り付けは実際のテキストを使用します。",
+    "eraseTitle": "秘密情報を自動削除",
+    "eraseDesc": "ピン留めされていない秘密情報を含む項目は、コピーからこの時間後に削除されます。",
+    "eraseNever": "しない",
+    "eraseMinutes": "{n}分",
+    "eraseHour": "1時間",
+    "badge": "秘密情報 · {kind}",
+    "show": "表示",
+    "hide": "隠す"
+  },
+  "chips": {
+    "group": "クイックコピー",
+    "copyTip": "{kind}をコピー: {value}",
+    "otp": "コード",
+    "email": "メール",
+    "phone": "電話番号",
+    "url": "リンク"
+  },
+  "pinFolders": {
+    "bar": "ピン留めフォルダ",
+    "all": "すべて",
+    "new": "新しいフォルダ",
+    "namePlaceholder": "フォルダ名",
+    "delete": "フォルダを削除",
+    "deleteConfirm": "もう一度クリックしてフォルダを削除（ピン留めは保持）",
+    "deleteShort": "削除しますか？",
+    "moveTo": "フォルダ"
   }
 }

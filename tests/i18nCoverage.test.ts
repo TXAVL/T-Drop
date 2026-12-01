@@ -88,7 +88,9 @@ describe('no hardcoded Vietnamese in the UI code', () => {
     'electron/main/logger.ts',
     'shared/receipt.ts',
     'shared/license.ts',
-    'electron/store/backup.ts'
+    'electron/store/backup.ts',
+    // Vietnamese keywords that recognize one-time codes ("mã", "xác thực"), not UI text
+    'src/lib/smartChips.ts'
   ])
   it('src/ and electron/ have no Vietnamese string literals outside the allowlist', () => {
     const offenders: string[] = []

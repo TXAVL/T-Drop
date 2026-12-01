@@ -957,7 +957,11 @@
     "copiedLower": "Tekst med små bokstaver er kopiert!",
     "copiedTitle": "Tekst med Hvert Ord Med Stor er kopiert!",
     "copiedCamel": "Tekst i camelCase er kopiert!",
-    "copiedClean": "Mellomrom er ryddet, og teksten er kopiert!"
+    "copiedClean": "Mellomrom er ryddet, og teksten er kopiert!",
+    "sentenceTip": "Endre til setningsforskrift og kopier",
+    "boldTip": "Gjør fet, kopier",
+    "copiedSentence": "Kopiert i setningsforskrift!",
+    "copiedBold": "Kopiert i fet!"
   },
   "stats": {
     "chars": "tegn",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "Avrundet",
     "corner_soft": "Myk",
     "corner_sharp": "Skarp"
+  },
+  "sensitive": {
+    "group": "SENSITIVT DATA",
+    "maskTitle": "Skjul hemmelige opplysninger",
+    "maskDesc": "Token, API‑nøkkel, nøkkel og kortnummer vises som •••• før du klikker Vis. Kopiering bruker virkelig tekst.",
+    "eraseTitle": "Automatisk slett hemmelige",
+    "eraseDesc": "Uppinnet med hemmelighet slettes etter kopiering",
+    "eraseNever": "Aldri",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 time",
+    "badge": "Hemmelig · {kind}",
+    "show": "Vis",
+    "hide": "Skjul"
+  },
+  "chips": {
+    "group": "Rask kopi",
+    "copyTip": "Kopier {kind}: {value}",
+    "otp": "kode",
+    "email": "e‑post",
+    "phone": "telefonnummer",
+    "url": "lenke"
+  },
+  "pinFolders": {
+    "bar": "Festede mapper",
+    "all": "Alle",
+    "new": "Nytt mappe",
+    "namePlaceholder": "Mappe navn",
+    "delete": "Slett mappe",
+    "deleteConfirm": "Klikk igjen for å slette (måler forblir)",
+    "deleteShort": "Slett?",
+    "moveTo": "Mappe"
   }
 }

@@ -115,6 +115,9 @@ interface AppState {
   open: boolean
   /** When true, the shelf stays pinned open and ignores hover-leave / blur auto-close. */
   shelfPinned: boolean
+  /** Pinned-folder filter (Settings.pinFolders id), null = all pins. */
+  pinFolderFilter: string | null
+  setPinFolderFilter: (id: string | null) => void
   setShelfPinned: (pinned: boolean) => void
   toggleShelfPinned: () => void
   /** Item ID currently in inline text edit mode inside PreviewFlyout. */
@@ -290,6 +293,8 @@ export const useStore = create<AppState>((set, get) => ({
   },
   open: false,
   shelfPinned: false,
+  pinFolderFilter: null,
+  setPinFolderFilter: (pinFolderFilter) => set({ pinFolderFilter }),
   setShelfPinned: (shelfPinned) => set({ shelfPinned }),
   toggleShelfPinned: () => set((s) => ({ shelfPinned: !s.shelfPinned })),
   previewEditingId: null,
@@ -870,12 +875,15 @@ export const useStore = create<AppState>((set, get) => ({
     if (!before) return
     // Optimistic: show the cleaned note at once; main sends the stored truth.
     const note = 'note' in patch ? normalizeNote(patch.note) : before.note
+    const folder = 'folder' in patch ? (typeof patch.folder === 'string' && patch.folder ? patch.folder : undefined) : before.folder
     set({
       items: get().items.map((it) => {
         if (it.id !== id) return it
         const next: ClipboardItemDto = { ...it }
         if (note) next.note = note
         else delete next.note
+        if (folder) next.folder = folder
+        else delete next.folder
         return next
       })
     })

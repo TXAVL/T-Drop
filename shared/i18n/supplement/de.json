@@ -267,7 +267,11 @@
     "copiedLower": "Text in Kleinbuchstaben kopiert!",
     "copiedTitle": "Text mit Wortanfang-Großschreibung kopiert!",
     "copiedCamel": "Text in camelCase kopiert!",
-    "copiedClean": "Leerzeichen bereinigt und Text kopiert!"
+    "copiedClean": "Leerzeichen bereinigt und Text kopiert!",
+    "sentenceTip": "In Satzschreibung ändern und kopieren",
+    "boldTip": "Fett formatieren (funktioniert in Chats und Posts) und kopieren",
+    "copiedSentence": "In Satzschreibung kopiert!",
+    "copiedBold": "Fett kopiert!"
   },
   "stats": {
     "chars": "Zeichen",
@@ -587,5 +591,36 @@
     "corner_rounded": "Abgerundet",
     "corner_soft": "Abgerundet",
     "corner_sharp": "Eckig"
+  },
+  "sensitive": {
+    "group": "SENSIBLE DATEN",
+    "maskTitle": "Geheimnisse auf Karten verbergen",
+    "maskDesc": "Tokens, API-Schlüssel, private Schlüssel und Kartennummern werden als •••• angezeigt, bis Sie auf „Anzeigen“ klicken. Kopieren und Einfügen verwenden weiterhin den echten Text.",
+    "eraseTitle": "Geheimnisse automatisch löschen",
+    "eraseDesc": "Nicht angeheftete Elemente mit Geheimnissen werden nach dieser Zeit nach dem Kopieren gelöscht.",
+    "eraseNever": "Nie",
+    "eraseMinutes": "{n} Min",
+    "eraseHour": "1 Stunde",
+    "badge": "Geheimnis · {kind}",
+    "show": "Anzeigen",
+    "hide": "Ausblenden"
+  },
+  "chips": {
+    "group": "Schnellkopie",
+    "copyTip": "{kind} kopieren: {value}",
+    "otp": "Code",
+    "email": "E-Mail",
+    "phone": "Telefonnummer",
+    "url": "Link"
+  },
+  "pinFolders": {
+    "bar": "Angeheftete Ordner",
+    "all": "Alle",
+    "new": "Neuer Ordner",
+    "namePlaceholder": "Ordnername",
+    "delete": "Ordner löschen",
+    "deleteConfirm": "Erneut klicken, um Ordner zu löschen (angeheftete Elemente bleiben)",
+    "deleteShort": "Löschen?",
+    "moveTo": "Ordner"
   }
 }

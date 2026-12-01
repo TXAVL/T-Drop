@@ -957,7 +957,11 @@
     "copiedLower": "Küçük harfli metin kopyalandı!",
     "copiedTitle": "Baş Harfler Büyük metin kopyalandı!",
     "copiedCamel": "camelCase metin kopyalandı!",
-    "copiedClean": "Boşluklar temizlendi ve metin kopyalandı!"
+    "copiedClean": "Boşluklar temizlendi ve metin kopyalandı!",
+    "sentenceTip": "Cümle biçimine çevir ve kopyala",
+    "boldTip": "Kalın yap (sohbet ve sosyal) ve kopyala",
+    "copiedSentence": "Cümle biçiminde kopyalandı!",
+    "copiedBold": "Kalın olarak kopyalandı!"
   },
   "stats": {
     "chars": "karakter",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "Yuvarlak",
     "corner_soft": "Yuvarlak",
     "corner_sharp": "Keskin"
+  },
+  "sensitive": {
+    "group": "HASSAS VERİ",
+    "maskTitle": "Kartlardaki gizli bilgileri gizle",
+    "maskDesc": "Token, API anahtarı, özel anahtar ve kart numaraları •••• olarak gösterilir; Görüntüle'ye tıkladığınızda açılır. Kopyalama ve yapıştırma gerçek metni kullanır.",
+    "eraseTitle": "Gizli bilgileri otomatik sil",
+    "eraseDesc": "Gizli bilgi içeren sabitlenmemiş öğeler, kopyalandıktan sonra bu süre sonunda silinir.",
+    "eraseNever": "Asla",
+    "eraseMinutes": "{n} dk",
+    "eraseHour": "1 saat",
+    "badge": "Gizli · {kind}",
+    "show": "Göster",
+    "hide": "Gizle"
+  },
+  "chips": {
+    "group": "Hızlı kopyala",
+    "copyTip": "Kopyala {kind}: {value}",
+    "otp": "kod",
+    "email": "E-posta",
+    "phone": "Telefon",
+    "url": "Bağlantı"
+  },
+  "pinFolders": {
+    "bar": "Sabitlenmiş klasörler",
+    "all": "Tümü",
+    "new": "Yeni klasör",
+    "namePlaceholder": "Klasör adı",
+    "delete": "Klasör sil",
+    "deleteConfirm": "Klasörü silmek için tekrar tıkla (sabitler kalır)",
+    "deleteShort": "Sil?",
+    "moveTo": "Klasör"
   }
 }

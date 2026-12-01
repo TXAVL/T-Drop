@@ -12,6 +12,7 @@
 import { existsSync, readFileSync, writeFileSync, rmSync, statSync, readdirSync, openSync, writeSync, fsyncSync, closeSync, renameSync } from 'node:fs'
 import { join, extname, basename as pathBasename } from 'node:path'
 import { nativeImage, safeStorage } from 'electron'
+import { isSensitive } from '../../shared/sensitive'
 import { thumbnailUrlForFile, thumbnailUrlForStoredImage } from '../main/imageProtocol'
 import {
   type ClipboardItem,
@@ -26,7 +27,7 @@ import { PATHS } from './paths'
 import { createId } from './ids'
 import { contentSignature } from './signature'
 import { MAX_ITEM_HTML_CHARS } from '../clipboard/formats'
-import { isKept, joinNotes, normalizeNote, noteFromLegacy, type ItemMetaPatch } from '../../shared/itemMeta'
+import { isKept, joinNotes, normalizeFolderId, normalizeNote, noteFromLegacy, type ItemMetaPatch } from '../../shared/itemMeta'
 import { linkTitleFromHtml } from '../../shared/linkText'
 
 /** Write an already-normalized note, removing the field when empty. */
@@ -493,6 +494,11 @@ export class ItemStore {
     const it = this.items.find((x) => x.id === id)
     if (!it || !patch || typeof patch !== 'object') return false
     if ('note' in patch) applyNote(it, normalizeNote(patch.note))
+    if ('folder' in patch) {
+      const folder = normalizeFolderId(patch.folder)
+      if (folder) it.folder = folder
+      else delete it.folder
+    }
     this.persist()
     return true
   }
@@ -809,6 +815,29 @@ export class ItemStore {
     this.items = kept
     this.persistSync()
     this.notifyRemoved(removed)
+  }
+
+  /** Erase unpinned text items holding a secret (shared/sensitive) once they are older than `minutes`. */
+  pruneSensitive(minutes: number): boolean {
+    if (!minutes || minutes <= 0) return false
+    const cutoff = Date.now() - minutes * 60 * 1000
+    const kept: ClipboardItem[] = []
+    const erased: ClipboardItem[] = []
+    for (const it of this.items) {
+      const secret = it.data.kind === 'text' && !isKept(it) && it.capturedAt < cutoff && isSensitive(this.getFullText(it.id))
+      if (secret) {
+        erased.push(it)
+        this.sigToId.delete(contentSignature(it.data))
+      } else {
+        kept.push(it)
+      }
+    }
+    if (erased.length > 0) {
+      this.items = kept
+      this.persistSync()
+      this.notifyRemoved(erased)
+    }
+    return erased.length > 0
   }
 
   pruneExpired(hours: number): boolean {

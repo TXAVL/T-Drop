@@ -267,7 +267,11 @@
     "copiedLower": "Pienillä kirjaimilla kirjoitettu teksti kopioitu!",
     "copiedTitle": "Jokainen Sana Isolla -muotoinen teksti kopioitu!",
     "copiedCamel": "camelCase-teksti kopioitu!",
-    "copiedClean": "Välilyönnit siivottu ja teksti kopioitu!"
+    "copiedClean": "Välilyönnit siivottu ja teksti kopioitu!",
+    "sentenceTip": "Muuta virkkeen alkukirjain isoksi ja kopioi",
+    "boldTip": "Lihavoi ja kopioi (toimii keskusteluissa ja somejulkaisuissa)",
+    "copiedSentence": "Kopioitu virkkeen alkukirjain isona!",
+    "copiedBold": "Kopioitu lihavoituna!"
   },
   "stats": {
     "chars": "merkkiä",
@@ -587,5 +591,36 @@
     "corner_rounded": "Pyöristetty",
     "corner_soft": "Pehmeä",
     "corner_sharp": "Terävä"
+  },
+  "sensitive": {
+    "group": "ARKALUONTEISET TIEDOT",
+    "maskTitle": "Piilota salaisuudet korteissa",
+    "maskDesc": "Tunnukset, API-avaimet, yksityiset avaimet ja korttinumerot näkyvät muodossa ••••, kunnes valitset Näytä. Kopiointi ja liittäminen käyttävät silti alkuperäistä tekstiä.",
+    "eraseTitle": "Poista salaisuudet automaattisesti",
+    "eraseDesc": "Kiinnittämättömät kohteet, jotka sisältävät salaisuuden, poistetaan tämän ajan kuluttua kopioinnista.",
+    "eraseNever": "Ei koskaan",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 tunti",
+    "badge": "Salaisuus · {kind}",
+    "show": "Näytä",
+    "hide": "Piilota"
+  },
+  "chips": {
+    "group": "Pikakopiointi",
+    "copyTip": "Kopioi {kind}: {value}",
+    "otp": "koodi",
+    "email": "sähköposti",
+    "phone": "puhelinnumero",
+    "url": "linkki"
+  },
+  "pinFolders": {
+    "bar": "Kiinnitetyt kansiot",
+    "all": "Kaikki",
+    "new": "Uusi kansio",
+    "namePlaceholder": "Kansio nimi",
+    "delete": "Poista kansio",
+    "deleteConfirm": "Klikkaa uudelleen poista (kiinnitetyt)",
+    "deleteShort": "Poista?",
+    "moveTo": "Kansio"
   }
 }

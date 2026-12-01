@@ -267,7 +267,11 @@
     "copiedLower": "A kisbetűs szöveg lemásolva!",
     "copiedTitle": "A nagy kezdőbetűs szöveg lemásolva!",
     "copiedCamel": "A camelCase szöveg lemásolva!",
-    "copiedClean": "A szóközök megtisztítva, a szöveg lemásolva!"
+    "copiedClean": "A szóközök megtisztítva, a szöveg lemásolva!",
+    "sentenceTip": "Átalakítás mondatkezdőre és másolás",
+    "boldTip": "Félkövérre (csevegés, közösségi) és másolás",
+    "copiedSentence": "Másolva mondatkezdővel!",
+    "copiedBold": "Másolva félkövérrel!"
   },
   "stats": {
     "chars": "karakter",
@@ -587,5 +591,36 @@
     "corner_rounded": "Lekerekített",
     "corner_soft": "Lágy",
     "corner_sharp": "Éles"
+  },
+  "sensitive": {
+    "group": "ÉRZÉKENY ADAT",
+    "maskTitle": "Titkok elrejtése a kártyákon",
+    "maskDesc": "A tokenek, API‑kulcsok, privát kulcsok és kártyaszámok ••••‑ként látszanak, amíg nem nyomsz a „Megjelenítés” gombra. A másolás/beillesztés a valódi szöveget használja.",
+    "eraseTitle": "Titkok automatikus törlése",
+    "eraseDesc": "A titkos, nem rögzített elemek a másolást követően ennyi idő után törlődnek.",
+    "eraseNever": "Soha",
+    "eraseMinutes": "{n} perc",
+    "eraseHour": "1 óra",
+    "badge": "Titok · {kind}",
+    "show": "Megjelenítés",
+    "hide": "Elrejtés"
+  },
+  "chips": {
+    "group": "Gyors másolás",
+    "copyTip": "Másolás {kind}: {value}",
+    "otp": "kód",
+    "email": "e‑mail",
+    "phone": "telefonszám",
+    "url": "link"
+  },
+  "pinFolders": {
+    "bar": "Rögzített mappák",
+    "all": "Összes",
+    "new": "Új mappa",
+    "namePlaceholder": "Mappa neve",
+    "delete": "Mappa törlése",
+    "deleteConfirm": "Kattints újra a mappa törléséhez (a rögzítések megmaradnak)",
+    "deleteShort": "Töröl?",
+    "moveTo": "Mappa"
   }
 }

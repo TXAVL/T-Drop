@@ -46,6 +46,35 @@ export type ThemePreset =
   | 'mocha-latte'
   | 'graphite'
 
+/** A named, colored group for pinned items. */
+export interface PinFolder {
+  id: string
+  name: string
+  /** #rrggbb */
+  color: string
+}
+
+export const PIN_FOLDER_MAX = 12
+export const PIN_FOLDER_COLORS = ['#3b82f6', '#22c55e', '#f59e0b', '#ef4444', '#a855f7', '#06b6d4', '#ec4899', '#84cc16']
+
+/** Keep only well-formed folders: unique ids, a short one-line name, a hex color, at most PIN_FOLDER_MAX. */
+export function normalizePinFolders(value: unknown): PinFolder[] {
+  if (!Array.isArray(value)) return []
+  const out: PinFolder[] = []
+  const ids = new Set<string>()
+  for (const f of value) {
+    if (!f || typeof f !== 'object') continue
+    const { id, name, color } = f as Record<string, unknown>
+    if (typeof id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(id) || ids.has(id)) continue
+    const clean = typeof name === 'string' ? Array.from(name.replace(/[\u0000-\u001f\u007f\s]+/g, ' ').trim()).slice(0, 24).join('') : ''
+    if (!clean) continue
+    ids.add(id)
+    out.push({ id, name: clean, color: typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color) ? color : PIN_FOLDER_COLORS[out.length % PIN_FOLDER_COLORS.length] })
+    if (out.length >= PIN_FOLDER_MAX) break
+  }
+  return out
+}
+
 /** Corner roundness of cards and the shelf. 'rounded' keeps the original look. */
 export type CornerStyle = 'rounded' | 'soft' | 'sharp'
 
@@ -165,6 +194,8 @@ export interface ClipboardItem {
   pinned: boolean
   /** The user's note (see shared/itemMeta.ts). Searchable; keeps the item. */
   note?: string
+  /** Folder id (Settings.pinFolders) a pinned item is filed under. */
+  folder?: string
 }
 
 /**
@@ -260,6 +291,12 @@ export interface Settings {
   accentColor?: string
   /** Corner roundness of the shelf and cards. Default: 'rounded'. */
   cornerStyle?: CornerStyle
+  /** User folders for pinned items, in display order. */
+  pinFolders?: PinFolder[]
+  /** Mask detected secrets (tokens, API keys, private keys, card numbers) on the cards. Default: true. */
+  sensitiveMask?: boolean
+  /** Erase unpinned secrets this many minutes after they were copied (0 = keep). Default: 0. */
+  sensitiveEraseMinutes?: number
   /** App capture filter mode ('exclude' ignores listed apps, 'include' captures only listed apps). */
   appFilterMode?: AppFilterMode
   /** Process names (e.g. 'KeePass.exe', 'Bitwarden') matched against the foreground app on copy. */
@@ -368,6 +405,9 @@ export const DEFAULT_SETTINGS: Settings = {
   themePreset: 'default',
   accentColor: '',
   cornerStyle: 'rounded',
+  sensitiveMask: true,
+  pinFolders: [],
+  sensitiveEraseMinutes: 0,
   appFilterMode: 'exclude',
   appFilterList: [],
   imageViewerApp: '',

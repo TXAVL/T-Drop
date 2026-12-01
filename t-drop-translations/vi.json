@@ -957,7 +957,11 @@
     "copiedLower": "Đã sao chép chữ thường!",
     "copiedTitle": "Đã sao chép In Hoa Đầu Từ!",
     "copiedCamel": "Đã sao chép dạng camelCase!",
-    "copiedClean": "Đã làm sạch khoảng trắng và sao chép!"
+    "copiedClean": "Đã làm sạch khoảng trắng và sao chép!",
+    "sentenceTip": "Viết hoa đầu câu và sao chép",
+    "boldTip": "In đậm (dùng được trong tin nhắn, mạng xã hội) và sao chép",
+    "copiedSentence": "Đã viết hoa đầu câu và sao chép!",
+    "copiedBold": "Đã in đậm và sao chép!"
   },
   "stats": {
     "chars": "ký tự",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "Tròn",
     "corner_soft": "Vừa",
     "corner_sharp": "Vuông"
+  },
+  "sensitive": {
+    "group": "DỮ LIỆU NHẠY CẢM",
+    "maskTitle": "Che thông tin bí mật trên thẻ",
+    "maskDesc": "Token, API key, khóa riêng và số thẻ hiện dạng •••• cho tới khi bạn bấm Hiện. Sao chép và dán vẫn dùng nội dung thật.",
+    "eraseTitle": "Tự xóa thông tin bí mật",
+    "eraseDesc": "Mục chưa ghim có chứa thông tin bí mật sẽ bị xóa sau khoảng thời gian này kể từ lúc sao chép.",
+    "eraseNever": "Không",
+    "eraseMinutes": "{n} phút",
+    "eraseHour": "1 giờ",
+    "badge": "Bí mật · {kind}",
+    "show": "Hiện",
+    "hide": "Ẩn"
+  },
+  "chips": {
+    "group": "Sao chép nhanh",
+    "copyTip": "Sao chép {kind}: {value}",
+    "otp": "mã",
+    "email": "email",
+    "phone": "số điện thoại",
+    "url": "liên kết"
+  },
+  "pinFolders": {
+    "bar": "Thư mục mục đã ghim",
+    "all": "Tất cả",
+    "new": "Thư mục mới",
+    "namePlaceholder": "Tên thư mục",
+    "delete": "Xóa thư mục",
+    "deleteConfirm": "Bấm lần nữa để xóa thư mục (mục đã ghim vẫn giữ)",
+    "deleteShort": "Xóa?",
+    "moveTo": "Thư mục"
   }
 }

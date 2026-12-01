@@ -957,7 +957,11 @@
     "copiedLower": "Teks huruf kecil tersalin!",
     "copiedTitle": "Teks Awal Kata Kapital tersalin!",
     "copiedCamel": "Teks camelCase tersalin!",
-    "copiedClean": "Spasi dibersihkan dan teks tersalin!"
+    "copiedClean": "Spasi dibersihkan dan teks tersalin!",
+    "sentenceTip": "Ubah ke huruf besar awal kalimat dan salin",
+    "boldTip": "Jadikan tebal (berfungsi di chat dan media sosial) dan salin",
+    "copiedSentence": "Disalin sebagai huruf besar awal kalimat!",
+    "copiedBold": "Disalin sebagai teks tebal!"
   },
   "stats": {
     "chars": "karakter",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "Bulat",
     "corner_soft": "Lunak",
     "corner_sharp": "Tajam"
+  },
+  "sensitive": {
+    "group": "DATA SENSITIF",
+    "maskTitle": "Sembunyikan rahasia di kartu",
+    "maskDesc": "Token, kunci API, kunci privat, dan nomor kartu akan tampil sebagai •••• sampai Anda mengeklik Tampilkan. Menyalin dan menempel tetap memakai teks asli.",
+    "eraseTitle": "Hapus rahasia secara otomatis",
+    "eraseDesc": "Item yang belum disematkan dan berisi rahasia akan dihapus setelah durasi ini dari saat Anda menyalinnya.",
+    "eraseNever": "Tidak pernah",
+    "eraseMinutes": "{n} mnt",
+    "eraseHour": "1 jam",
+    "badge": "Rahasia · {kind}",
+    "show": "Tampilkan",
+    "hide": "Sembunyikan"
+  },
+  "chips": {
+    "group": "Salin cepat",
+    "copyTip": "Salin {kind}: {value}",
+    "otp": "kode",
+    "email": "email",
+    "phone": "nomor telepon",
+    "url": "tautan"
+  },
+  "pinFolders": {
+    "bar": "Folder disematkan",
+    "all": "Semua",
+    "new": "Folder baru",
+    "namePlaceholder": "Nama folder",
+    "delete": "Hapus folder",
+    "deleteConfirm": "Klik lagi untuk menghapus folder (item yang disematkan tetap ada)",
+    "deleteShort": "Hapus?",
+    "moveTo": "Folder"
   }
 }

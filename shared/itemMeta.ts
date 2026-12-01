@@ -15,6 +15,13 @@ export const NOTE_MAX = 120
 export interface ItemMetaPatch {
   /** New note; empty / null removes it. Omitted keeps the current one. */
   note?: string | null
+  /** Folder id for a pinned item; null removes it. Omitted keeps the current one. */
+  folder?: string | null
+}
+
+/** A folder id as stored on an item, or undefined. */
+export function normalizeFolderId(value: unknown): string | undefined {
+  return typeof value === 'string' && /^[a-z0-9-]{1,40}$/.test(value) ? value : undefined
 }
 
 /** Cut a string to `max` characters without splitting a surrogate pair. */

@@ -19,6 +19,8 @@ import { memo, useState, useCallback, useEffect, useMemo, useRef, forwardRef, ty
 import { motion } from 'framer-motion'
 import type { ClipboardItemDto } from '../../shared/types'
 import { MAX_STACK } from '../../shared/types'
+import { findSensitive, maskSensitive, type SensitiveMatch } from '../../shared/sensitive'
+import { findSmartChips, type SmartChip } from '../lib/smartChips'
 import type { DragRequest } from '../../shared/types'
 import { useStore } from '../store/appStore'
 import { useDragOut } from '../hooks/useDragOut'
@@ -35,7 +37,7 @@ import '../styles/item.css'
 import { tryPaste } from '../lib/tryPaste'
 import { parseColor, getColorFormats, cycleColorFormat } from '../lib/colorUtils'
 import { hasTrackingParams, cleanTrackingUrl } from '../lib/urlPreview'
-import { toUpper, toLower, toTitleCase } from '../lib/textTransform'
+import { nextCase } from '../lib/textTransform'
 import { useTranslation, t } from '../i18n'
 import { useRelativeTimeTick } from '../hooks/useRelativeTimeTick'
 
@@ -569,15 +571,14 @@ const ClipboardItemBase = forwardRef<HTMLDivElement, Props>(({ item, quickIndex 
                 e.preventDefault()
                 e.currentTarget.blur()
                 playButtonClickSound()
-                const current = (item.data as any).text || ''
-                let nextText = ''
-                if (current === current.toUpperCase() && current !== current.toLowerCase()) {
-                  nextText = toLower(current)
-                } else if (current === current.toLowerCase() && current !== current.toUpperCase()) {
-                  nextText = toTitleCase(current)
-                } else {
-                  nextText = toUpper(current)
+                // A long card only holds its first 300 characters: transform the full text.
+                let current: string = (item.data as any).text || ''
+                if ((item.data as any).hasFullPayload) {
+                  try { current = await window.edge.getFullText(item.id) } catch { return }
                 }
+                const nextText = nextCase(current)
+                // UPPER → lower → Sentence → Title, on the card itself, and copied
+                if (nextText !== current) await useStore.getState().updateItemText(item.id, nextText)
                 if (!(await copyText(nextText))) return
                 setCopied(true)
                 useStore.getState().pushToast({
@@ -1288,9 +1289,85 @@ function ColorSwatchPreview({ colorInfo }: { item: ClipboardItemDto; colorInfo: 
   )
 }
 
+const CHIP_ICON: Record<SmartChip['kind'], string> = { otp: '#', email: '@', phone: '☎', url: '↗' }
+
+/** One-click copy of the useful bits of a text card (code, email, phone, link). */
+function SmartChips({ text }: { text: string }) {
+  const { t } = useTranslation()
+  const chips = useMemo(() => findSmartChips(text), [text])
+  const [done, setDone] = useState<string | null>(null)
+  if (chips.length === 0) return null
+  return (
+    <div className="smart-chips" role="group" aria-label={t('chips.group')}>
+      {chips.map((c) => (
+        <button
+          key={c.kind + c.value}
+          type="button"
+          className={`smart-chip chip-${c.kind}${done === c.value ? ' done' : ''}`}
+          title={t('chips.copyTip', { kind: t(`chips.${c.kind}`), value: c.value })}
+          onClick={async (e) => {
+            e.stopPropagation()
+            e.preventDefault()
+            e.currentTarget.blur()
+            playButtonClickSound()
+            if (!(await copyText(c.value))) return
+            setDone(c.value)
+            window.setTimeout(() => setDone((v) => (v === c.value ? null : v)), 1200)
+          }}
+        >
+          <span className="smart-chip-icon" aria-hidden="true">{done === c.value ? '✓' : CHIP_ICON[c.kind]}</span>
+          <span className="smart-chip-text">{c.value}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** A text card holding a secret: masked, with its kind and a button that shows it for a moment. */
+function SensitivePreview({ text, matches }: { text: string; matches: SensitiveMatch[] }) {
+  const { t } = useTranslation()
+  const [shown, setShown] = useState(false)
+  useEffect(() => {
+    if (!shown) return
+    const id = window.setTimeout(() => setShown(false), 8000)
+    return () => window.clearTimeout(id)
+  }, [shown])
+  const labels = [...new Set(matches.map((m) => m.label))].join(', ')
+  return (
+    <div className="sensitive-preview">
+      <div className="sensitive-head">
+        <span className="sensitive-badge">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+          {t('sensitive.badge', { kind: labels })}
+        </span>
+        <button
+          type="button"
+          className="sensitive-reveal"
+          aria-pressed={shown}
+          title={shown ? t('sensitive.hide') : t('sensitive.show')}
+          onClick={(e) => {
+            e.stopPropagation()
+            e.preventDefault()
+            playButtonClickSound()
+            setShown((v) => !v)
+          }}
+        >
+          {shown ? t('sensitive.hide') : t('sensitive.show')}
+        </button>
+      </div>
+      <div className="preview">{previewText(shown ? text : maskSensitive(text, matches))}</div>
+    </div>
+  )
+}
+
 function Preview({ item }: { item: ClipboardItemDto }) {
+  const maskOn = useStore((s) => s.settings.sensitiveMask ?? true)
   switch (item.data.kind) {
     case 'text': {
+      if (maskOn && !item.data.isUrl) {
+        const secrets = findSensitive(item.data.text)
+        if (secrets.length > 0) return <SensitivePreview text={item.data.text} matches={secrets} />
+      }
       if (item.data.isUrl) {
         return <LinkPreviewCard url={item.data.text} />
       }
@@ -1315,7 +1392,12 @@ function Preview({ item }: { item: ClipboardItemDto }) {
           </div>
         )
       }
-      return <div className="preview">{previewText(item.data.text)}</div>
+      return (
+        <>
+          <div className="preview">{previewText(item.data.text)}</div>
+          <SmartChips text={item.data.text} />
+        </>
+      )
     }
 
     case 'image': {

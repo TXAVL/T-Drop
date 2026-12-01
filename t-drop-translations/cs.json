@@ -957,7 +957,11 @@
     "copiedLower": "Text malými písmeny byl zkopírován!",
     "copiedTitle": "Text s velkými počátečními písmeny byl zkopírován!",
     "copiedCamel": "Text v camelCase byl zkopírován!",
-    "copiedClean": "Mezery vyčištěny a text zkopírován!"
+    "copiedClean": "Mezery vyčištěny a text zkopírován!",
+    "sentenceTip": "Změnit na větnou velikost písmen a zkopírovat",
+    "boldTip": "Ztučnět (funguje v chatech i na sociálních sítích) a zkopírovat",
+    "copiedSentence": "Zkopírováno jako věta!",
+    "copiedBold": "Zkopírováno tučně!"
   },
   "stats": {
     "chars": "znaků",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "Zaoblené",
     "corner_soft": "Zaoblené",
     "corner_sharp": "Ostré"
+  },
+  "sensitive": {
+    "group": "CITLIVÁ DATA",
+    "maskTitle": "Skrýt citlivé údaje na kartách",
+    "maskDesc": "Tokeny, klíče API, privátní klíče a čísla karet se zobrazují jako ••••, dokud neklepnete na Zobrazit. Kopírování a vkládání nadále používá skutečný text.",
+    "eraseTitle": "Automaticky mazat citlivé údaje",
+    "eraseDesc": "Nepřipnuté položky obsahující citlivé údaje se po této době od zkopírování smažou.",
+    "eraseNever": "Nikdy",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 hodina",
+    "badge": "Tajné · {kind}",
+    "show": "Zobrazit",
+    "hide": "Skrýt"
+  },
+  "chips": {
+    "group": "Rychlé kopírování",
+    "copyTip": "Zkopírovat {kind}: {value}",
+    "otp": "kód",
+    "email": "e-mail",
+    "phone": "telefonní číslo",
+    "url": "odkaz"
+  },
+  "pinFolders": {
+    "bar": "Připnuté složky",
+    "all": "Vše",
+    "new": "Nová složka",
+    "namePlaceholder": "Název složky",
+    "delete": "Smazat složku",
+    "deleteConfirm": "Klepnutím znovu složku smažete (pipnutí zůstanou)",
+    "deleteShort": "Smazat?",
+    "moveTo": "Složka"
   }
 }

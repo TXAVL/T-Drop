@@ -267,7 +267,11 @@
     "copiedLower": "Skopiowano tekst małymi literami!",
     "copiedTitle": "Skopiowano tekst z wielkimi literami na początku słów!",
     "copiedCamel": "Skopiowano tekst w camelCase!",
-    "copiedClean": "Wyczyszczono spacje i skopiowano tekst!"
+    "copiedClean": "Wyczyszczono spacje i skopiowano tekst!",
+    "sentenceTip": "Zmień na wielką literę na początku zdania i skopiuj",
+    "boldTip": "Pogrub (działa w czatach i postach) i skopiuj",
+    "copiedSentence": "Skopiowano z wielką literą na początku zdania!",
+    "copiedBold": "Skopiowano pogrubionym!"
   },
   "stats": {
     "chars": "znaków",
@@ -587,5 +591,36 @@
     "corner_rounded": "Zaokrąglone",
     "corner_soft": "Miękkie",
     "corner_sharp": "Ostre"
+  },
+  "sensitive": {
+    "group": "DANE POUFNE",
+    "maskTitle": "Ukryj dane poufne na kartach",
+    "maskDesc": "Tokeny, klucze API, klucze prywatne i numery kart są wyświetlane jako •••• do momentu kliknięcia „Pokaż”. Kopiowanie i wklejanie nadal używają rzeczywistego tekstu.",
+    "eraseTitle": "Automatyczne usuwanie danych poufnych",
+    "eraseDesc": "Nieprzypięte elementy zawierające dane poufne zostaną usunięte po upływie tego czasu od skopiowania.",
+    "eraseNever": "Nigdy",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 godz.",
+    "badge": "Poufne · {kind}",
+    "show": "Pokaż",
+    "hide": "Ukryj"
+  },
+  "chips": {
+    "group": "Szybkie kopiowanie",
+    "copyTip": "Kopiuj {kind}: {value}",
+    "otp": "kod",
+    "email": "e-mail",
+    "phone": "numer telefonu",
+    "url": "link"
+  },
+  "pinFolders": {
+    "bar": "Przypięte foldery",
+    "all": "Wszystko",
+    "new": "Nowy folder",
+    "namePlaceholder": "Nazwa folderu",
+    "delete": "Usuń folder",
+    "deleteConfirm": "Kliknij ponownie, aby usunąć folder (przypięte elementy zostaną zachowane)",
+    "deleteShort": "Usunąć?",
+    "moveTo": "Folder"
   }
 }

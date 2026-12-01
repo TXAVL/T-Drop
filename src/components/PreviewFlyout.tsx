@@ -7,7 +7,7 @@ import { getFileKind } from '../lib/fileType'
 import { FileKindIcon, FolderOpenIcon, CopyIcon, CheckIcon, ExternalLinkIcon, CloseIcon, GlobeIcon, BroomIcon, QrCodeIcon, CameraIcon, ImageIcon } from './icons'
 import { parseUrlPreview, hasTrackingParams, cleanTrackingUrl } from '../lib/urlPreview'
 import { parseColor, getColorFormats } from '../lib/colorUtils'
-import { toUpper, toLower, toTitleCase, toCamelCase, toCleanSpace, getTextStats } from '../lib/textTransform'
+import { toUpper, toLower, toTitleCase, toCamelCase, toCleanSpace, toSentenceCase, toBoldUnicode, getTextStats } from '../lib/textTransform'
 import { ImageStudioPanel } from './ImageStudioPanel'
 import { CodeBlock } from './CodeBlock'
 import { TxaMarkdown } from '../lib/txa-markdown'
@@ -1047,6 +1047,11 @@ function PreviewContent({
     const handleTransform = async (transformer: (s: string) => string, toastMsg: string) => {
       playButtonClickSound()
       const result = transformer(activeText)
+      // The card itself takes the new text (it used to be copied only, so nothing seemed to happen).
+      if (result.trim() && result !== activeText) {
+        const ok = await useStore.getState().updateItemText(item.id, result)
+        if (ok && result.length > 300) setFullText(result)
+      }
       if (!(await copyText(result))) return
       useStore.getState().pushToast({
         id: Date.now().toString(),
@@ -1241,6 +1246,46 @@ function PreviewContent({
             }}
           >
             Title Case
+          </button>
+
+          <button
+            type="button"
+            title={t('text.sentenceTip')}
+            onClick={() => handleTransform(toSentenceCase, t('text.copiedSentence'))}
+            style={{
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              color: 'rgba(255, 255, 255, 0.85)',
+              borderRadius: 6,
+              padding: '3px 8px',
+              fontSize: 11,
+              fontWeight: 600,
+              fontFamily: SYS_FONT,
+              cursor: 'pointer',
+              transition: 'all 0.15s ease'
+            }}
+          >
+            Sentence case
+          </button>
+
+          <button
+            type="button"
+            title={t('text.boldTip')}
+            onClick={() => handleTransform(toBoldUnicode, t('text.copiedBold'))}
+            style={{
+              background: 'rgba(255, 255, 255, 0.06)',
+              border: '1px solid rgba(255, 255, 255, 0.1)',
+              color: 'rgba(255, 255, 255, 0.85)',
+              borderRadius: 6,
+              padding: '3px 8px',
+              fontSize: 11,
+              fontWeight: 600,
+              fontFamily: SYS_FONT,
+              cursor: 'pointer',
+              transition: 'all 0.15s ease'
+            }}
+          >
+            𝐁𝐨𝐥𝐝
           </button>
 
           <button

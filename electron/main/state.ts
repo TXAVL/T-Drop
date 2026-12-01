@@ -124,7 +124,10 @@ export function initState(): void {
   if (pruneTimer !== null) clearInterval(pruneTimer)
   pruneTimer = setInterval(() => {
     if (runtime.quitting) return
-    if (store.pruneExpired(loadSettings().autoDeleteHours)) {
+    const s = loadSettings()
+    const pruned = store.pruneExpired(s.autoDeleteHours)
+    const erased = store.pruneSensitive(s.sensitiveEraseMinutes ?? 0)
+    if (pruned || erased) {
       // Pruned items should be re-capturable if still on the clipboard.
       watcher.resyncSignature()
       pushState.items()

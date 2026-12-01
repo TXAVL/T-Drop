@@ -37,7 +37,7 @@ const menuItemStyle: CSSProperties = {
   padding: '7px 10px',
   borderRadius: 7,
   background: 'transparent',
-  color: 'rgba(255, 255, 255, 0.85)',
+  color: 'var(--text-secondary)',
   fontSize: 12,
   fontWeight: 400,
   border: 'none',
@@ -134,11 +134,11 @@ export function ClearMenu({
               bottom: isMenuDown ? undefined : 'calc(100% + 6px)',
               right: 0,
               minWidth: 190,
-              background: '#141414',
-              border: '1px solid rgba(255, 255, 255, 0.08)',
+              background: 'var(--bg-1)',
+              border: '1px solid var(--edge-strong)',
               borderRadius: 16,
               padding: 4,
-              boxShadow: '0 12px 32px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.5)',
+              boxShadow: '0 12px 32px rgba(0, 0, 0, 0.35)',
               zIndex: 350
             }}
           >
@@ -146,12 +146,12 @@ export function ClearMenu({
               const defaultLabel = w.fallback
               return (
                 <div key={w.key}>
-                {i === 3 && <div style={{ height: 1, background: 'rgba(255, 255, 255, 0.1)', margin: '4px 2px' }} />}
+                {i === 3 && <div style={{ height: 1, background: 'var(--divider)', margin: '4px 2px' }} />}
                 <button
                   type="button"
                   onClick={() => clearWindow(w.hours)}
                   style={menuItemStyle}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.07)' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-card-hover)' }}
                   onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
                 >
                   {t(`item.clearLast${w.key}` as any) || defaultLabel}
@@ -160,17 +160,17 @@ export function ClearMenu({
               )
             })}
 
-            <div style={{ height: 1, background: 'rgba(255, 255, 255, 0.1)', margin: '4px 2px' }} />
+            <div style={{ height: 1, background: 'var(--divider)', margin: '4px 2px' }} />
 
             <button
               type="button"
               onClick={handleAllClick}
               style={{
                 ...menuItemStyle,
-                color: confirmAll ? '#ff5252' : 'rgba(255, 255, 255, 0.85)',
+                color: confirmAll ? '#ff5252' : 'var(--text-secondary)',
                 fontWeight: confirmAll ? 600 : 400
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.07)' }}
+              onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--bg-card-hover)' }}
               onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
             >
               {confirmAll

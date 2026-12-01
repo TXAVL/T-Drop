@@ -267,7 +267,11 @@
     "copiedLower": "Texte en minuscules copié !",
     "copiedTitle": "Texte en Première Lettre Majuscule copié !",
     "copiedCamel": "Texte en camelCase copié !",
-    "copiedClean": "Espaces nettoyés et texte copié !"
+    "copiedClean": "Espaces nettoyés et texte copié !",
+    "sentenceTip": "Passer en phrase et copier",
+    "boldTip": "Mettre en gras et copier",
+    "copiedSentence": "Copié en phrase !",
+    "copiedBold": "Copié en gras !"
   },
   "stats": {
     "chars": "car.",
@@ -587,5 +591,36 @@
     "corner_rounded": "Arrondi",
     "corner_soft": "Doux",
     "corner_sharp": "Aigu"
+  },
+  "sensitive": {
+    "group": "Données sensibles",
+    "maskTitle": "Masquer les secrets",
+    "maskDesc": "Les tokens, clés API, clés privées et numéros de carte affichent •••• jusqu’à « Afficher ». Le copier‑coller utilise le texte réel.",
+    "eraseTitle": "Effacer les secrets automatiquement",
+    "eraseDesc": "Les éléments non épinglés contenant un secret sont supprimés après cette durée lors de la copie.",
+    "eraseNever": "Jamais",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 heure",
+    "badge": "Confidentiel · {kind}",
+    "show": "Afficher",
+    "hide": "Masquer"
+  },
+  "chips": {
+    "group": "Copie rapide",
+    "copyTip": "Copier {kind}: {value}",
+    "otp": "code",
+    "email": "email",
+    "phone": "numéro de téléphone",
+    "url": "lien"
+  },
+  "pinFolders": {
+    "bar": "Dossiers épinglés",
+    "all": "Tout",
+    "new": "Nouveau dossier",
+    "namePlaceholder": "Nom du dossier",
+    "delete": "Supprimer le dossier",
+    "deleteConfirm": "Cliquez à nouveau pour supprimer le dossier (les épingles restent)",
+    "deleteShort": "Supprimer ?",
+    "moveTo": "Dossier"
   }
 }

@@ -419,6 +419,34 @@ function MenuList({ item }: { item: ClipboardItemDto }) {
     )
   }
   if (item.pinned) {
+    const folders = useStore.getState().settings.pinFolders ?? []
+    if (folders.length > 0) {
+      typeRows.push(
+        <div key="folders" className="card-menu-folders" role="group" aria-label={t('pinFolders.moveTo')}>
+          <span className="card-menu-folders-label">{t('pinFolders.moveTo')}</span>
+          <div className="card-menu-folders-list">
+            {folders.map((f) => (
+              <button
+                key={f.id}
+                type="button"
+                role="menuitemradio"
+                aria-checked={item.folder === f.id}
+                className={`card-menu-folder${item.folder === f.id ? ' active' : ''}`}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  close()
+                  void store().setItemMeta(item.id, { folder: item.folder === f.id ? null : f.id })
+                }}
+              >
+                <span className="pin-folder-dot" style={{ background: f.color }} aria-hidden="true" />
+                {f.name}
+              </button>
+            ))}
+          </div>
+        </div>
+      )
+    }
     const pinnedList = useStore.getState().items.filter((x) => x.pinned)
     const pIdx = pinnedList.findIndex((x) => x.id === item.id)
     if (pIdx > 0) {

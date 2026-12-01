@@ -2434,3 +2434,130 @@
   color: var(--pill-active-fg, #000000);
   border-color: transparent;
 }
+
+/* ── Sensitive text card (masked secret) ───────────────────────────── */
+.sensitive-preview { display: flex; flex-direction: column; gap: 6px; }
+.sensitive-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sensitive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.sensitive-reveal {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--edge-strong);
+  cursor: pointer;
+}
+.sensitive-reveal:hover { color: var(--text-primary); background: var(--bg-card-hover); }
+.sensitive-reveal:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ── Smart chips under a text card ──────────────────────────────────── */
+.smart-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.smart-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  min-width: 0;
+  height: 22px;
+  padding: 0 8px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--edge-strong);
+  background: var(--bg-chip);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.smart-chip:hover { color: var(--text-primary); background: var(--bg-card-hover); }
+.smart-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.smart-chip-icon { flex-shrink: 0; width: 13px; text-align: center; color: var(--accent); font-weight: 800; }
+.smart-chip-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.smart-chip.chip-otp .smart-chip-text { font-family: ui-monospace, Consolas, monospace; letter-spacing: 0.08em; }
+.smart-chip.done { border-color: rgba(34, 197, 94, 0.55); color: #22c55e; }
+.smart-chip.done .smart-chip-icon { color: #22c55e; }
+
+/* ── Folders for pinned items ──────────────────────────────────────── */
+.pin-folder-bar { display: flex; flex-wrap: wrap; gap: 5px; padding: 2px 2px 8px; }
+.pin-folder-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--edge-light);
+  background: var(--bg-chip);
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  max-width: 100%;
+  min-width: 0;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.pin-folder-pill:hover { color: var(--text-primary); background: var(--bg-card-hover); }
+.pin-folder-pill.active { color: var(--text-primary); border-color: var(--accent); background: var(--bg-card-hover); }
+.pin-folder-pill:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pin-folder-dot { width: 8px; height: 8px; border-radius: 999px; flex-shrink: 0; }
+.pin-folder-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pin-folder-count { color: var(--text-tertiary); font-weight: 500; }
+.pin-folder-del {
+  margin-left: 2px;
+  padding: 0 4px;
+  border-radius: 6px;
+  color: var(--text-tertiary);
+  font-weight: 700;
+}
+.pin-folder-del:hover { color: var(--text-primary); }
+.pin-folder-del.armed { color: #ef4444; }
+.pin-folder-add { width: 24px; padding: 0; justify-content: center; font-size: 14px; }
+.pin-folder-new input {
+  height: 24px;
+  width: 120px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-size: 11px;
+  outline: none;
+}
+
+.card-menu-folders { padding: 6px 8px 4px; display: flex; flex-direction: column; gap: 5px; }
+.card-menu-folders-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--text-tertiary); text-transform: uppercase; }
+.card-menu-folders-list { display: flex; flex-wrap: wrap; gap: 4px; }
+.card-menu-folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--edge-light);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.card-menu-folder:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+.card-menu-folder.active { border-color: var(--accent); color: var(--text-primary); }

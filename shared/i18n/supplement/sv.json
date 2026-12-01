@@ -267,7 +267,11 @@
     "copiedLower": "Text med gemener har kopierats!",
     "copiedTitle": "Text med Varje Ord Med Versal har kopierats!",
     "copiedCamel": "Text i camelCase har kopierats!",
-    "copiedClean": "Blanksteg rensades och texten har kopierats!"
+    "copiedClean": "Blanksteg rensades och texten har kopierats!",
+    "sentenceTip": "Ändra till meningsfall och kopiera",
+    "boldTip": "Gör fet (fungerar i chattar och sociala inlägg) och kopiera",
+    "copiedSentence": "Kopierat med meningsfall!",
+    "copiedBold": "Kopierat med fetstil!"
   },
   "stats": {
     "chars": "tecken",
@@ -587,5 +591,36 @@
     "corner_rounded": "Rund",
     "corner_soft": "Mjuk",
     "corner_sharp": "Hård"
+  },
+  "sensitive": {
+    "group": "KÄNSLIGA UPPGIFTER",
+    "maskTitle": "Dölj hemligheter på kort",
+    "maskDesc": "Tokens, API-nycklar, privata nycklar och kortnummer visas som •••• tills du klickar på Visa. Kopiering och inklistring använder fortfarande den riktiga texten.",
+    "eraseTitle": "Radera hemligheter automatiskt",
+    "eraseDesc": "Ej fästa poster som innehåller en hemlighet raderas så här lång tid efter att du kopierat dem.",
+    "eraseNever": "Aldrig",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 timme",
+    "badge": "Hemlig · {kind}",
+    "show": "Visa",
+    "hide": "Dölj"
+  },
+  "chips": {
+    "group": "Snabb kopiering",
+    "copyTip": "Kopiera {kind}: {value}",
+    "otp": "kod",
+    "email": "e‑post",
+    "phone": "telefonnummer",
+    "url": "länk"
+  },
+  "pinFolders": {
+    "bar": "Fästa mappar",
+    "all": "Alla",
+    "new": "Ny mapp",
+    "namePlaceholder": "Mappnamn",
+    "delete": "Ta bort mapp",
+    "deleteConfirm": "Klicka igen för att ta bort mappen (pinnar förblir)",
+    "deleteShort": "Ta bort?",
+    "moveTo": "Mapp"
   }
 }

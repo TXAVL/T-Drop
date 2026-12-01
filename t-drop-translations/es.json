@@ -957,7 +957,11 @@
     "copiedLower": "¡Texto en minúsculas copiado!",
     "copiedTitle": "¡Texto en Tipo Título copiado!",
     "copiedCamel": "¡Texto en camelCase copiado!",
-    "copiedClean": "¡Espacios limpiados y texto copiado!"
+    "copiedClean": "¡Espacios limpiados y texto copiado!",
+    "sentenceTip": "Cambiar a mayúscula inicial y copiar",
+    "boldTip": "Poner en negrita (funciona en chats y redes sociales) y copiar",
+    "copiedSentence": "¡Copiado en mayúscula inicial!",
+    "copiedBold": "¡Copiado en negrita!"
   },
   "stats": {
     "chars": "caract.",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "Redondeadas",
     "corner_soft": "Suaves",
     "corner_sharp": "Rectas"
+  },
+  "sensitive": {
+    "group": "DATOS SENSIBLES",
+    "maskTitle": "Ocultar secretos en tarjetas",
+    "maskDesc": "Los tokens, las claves API, las claves privadas y los números de tarjeta se muestran como •••• hasta que hagas clic en Mostrar. Al copiar y pegar se sigue usando el texto real.",
+    "eraseTitle": "Borrar secretos automáticamente",
+    "eraseDesc": "Los elementos sin fijar que contengan un secreto se eliminan transcurrido este tiempo desde que los copias.",
+    "eraseNever": "Nunca",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 hora",
+    "badge": "Secreto · {kind}",
+    "show": "Mostrar",
+    "hide": "Ocultar"
+  },
+  "chips": {
+    "group": "Copia rápida",
+    "copyTip": "Copiar {kind}: {value}",
+    "otp": "código",
+    "email": "email",
+    "phone": "teléfono",
+    "url": "enlace"
+  },
+  "pinFolders": {
+    "bar": "Carpetas fijadas",
+    "all": "Todos",
+    "new": "Nueva carpeta",
+    "namePlaceholder": "Nombre de la carpeta",
+    "delete": "Eliminar carpeta",
+    "deleteConfirm": "Haz clic de nuevo para eliminar la carpeta (los elementos fijados se mantienen)",
+    "deleteShort": "¿Eliminar?",
+    "moveTo": "Carpeta"
   }
 }

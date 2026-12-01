@@ -267,7 +267,11 @@
     "copiedLower": "已复制小写文本！",
     "copiedTitle": "已复制首字母大写文本！",
     "copiedCamel": "已复制 camelCase 文本！",
-    "copiedClean": "已清理空格并复制文本！"
+    "copiedClean": "已清理空格并复制文本！",
+    "sentenceTip": "改为句首字母大写并复制",
+    "boldTip": "加粗并复制（适用于聊天和社交动态）",
+    "copiedSentence": "已改为句首字母大写并复制！",
+    "copiedBold": "已加粗并复制！"
   },
   "stats": {
     "chars": "字符",
@@ -587,5 +591,36 @@
     "corner_rounded": "圆角",
     "corner_soft": "柔软",
     "corner_sharp": "锐角"
+  },
+  "sensitive": {
+    "group": "敏感数据",
+    "maskTitle": "在卡片上隐藏机密信息",
+    "maskDesc": "令牌、API 密钥、私钥和银行卡号将显示为 ••••，点击“显示”后即可查看。复制和粘贴仍使用原始文本。",
+    "eraseTitle": "自动删除机密信息",
+    "eraseDesc": "未固定且包含机密信息的项目会在复制后经过这段时间自动删除。",
+    "eraseNever": "从不",
+    "eraseMinutes": "{n} 分钟",
+    "eraseHour": "1 小时",
+    "badge": "机密 · {kind}",
+    "show": "显示",
+    "hide": "隐藏"
+  },
+  "chips": {
+    "group": "快速复制",
+    "copyTip": "复制{kind}：{value}",
+    "otp": "验证码",
+    "email": "电子邮件",
+    "phone": "电话号码",
+    "url": "链接"
+  },
+  "pinFolders": {
+    "bar": "已固定的文件夹",
+    "all": "全部",
+    "new": "新建文件夹",
+    "namePlaceholder": "文件夹名称",
+    "delete": "删除文件夹",
+    "deleteConfirm": "再次点击以删除文件夹（已固定的项目会保留）",
+    "deleteShort": "删除？",
+    "moveTo": "文件夹"
   }
 }

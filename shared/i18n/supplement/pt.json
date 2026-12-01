@@ -267,7 +267,11 @@
     "copiedLower": "Texto em minúsculas copiado!",
     "copiedTitle": "Texto com Iniciais Maiúsculas copiado!",
     "copiedCamel": "Texto em camelCase copiado!",
-    "copiedClean": "Espaços limpos e texto copiado!"
+    "copiedClean": "Espaços limpos e texto copiado!",
+    "sentenceTip": "Converter para iniciar em maiúscula e copiar",
+    "boldTip": "Tornar em negrito (funciona em chats e redes sociais) e copiar",
+    "copiedSentence": "Copiado com a inicial em maiúscula!",
+    "copiedBold": "Copiado em negrito!"
   },
   "stats": {
     "chars": "caract.",
@@ -587,5 +591,36 @@
     "corner_rounded": "Arredondado",
     "corner_soft": "Suave",
     "corner_sharp": "Acinado"
+  },
+  "sensitive": {
+    "group": "DADOS SENSÍVEIS",
+    "maskTitle": "Ocultar dados confidenciais nos cartões",
+    "maskDesc": "Tokens, chaves de API, chaves privadas e números de cartão são exibidos como •••• até que você clique em Exibir. Copiar e colar continuam usando o texto real.",
+    "eraseTitle": "Apagar dados confidenciais automaticamente",
+    "eraseDesc": "Itens não fixados com dados confidenciais são excluídos após esse período desde a cópia.",
+    "eraseNever": "Nunca",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 hora",
+    "badge": "Sigilo · {kind}",
+    "show": "Exibir",
+    "hide": "Ocultar"
+  },
+  "chips": {
+    "group": "Cópia rápida",
+    "copyTip": "Copiar {kind}: {value}",
+    "otp": "código",
+    "email": "e-mail",
+    "phone": "número de telefone",
+    "url": "link"
+  },
+  "pinFolders": {
+    "bar": "Pastas fixadas",
+    "all": "Todas",
+    "new": "Nova pasta",
+    "namePlaceholder": "Nome da pasta",
+    "delete": "Excluir pasta",
+    "deleteConfirm": "Clique novamente para excluir a pasta (os itens fixados permanecem)",
+    "deleteShort": "Excluir?",
+    "moveTo": "Pasta"
   }
 }

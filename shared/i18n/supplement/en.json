@@ -323,7 +323,11 @@
     "copiedLower": "Copied lowercase text!",
     "copiedTitle": "Copied Title Case text!",
     "copiedCamel": "Copied camelCase text!",
-    "copiedClean": "Cleaned spaces and copied text!"
+    "copiedClean": "Cleaned spaces and copied text!",
+    "sentenceTip": "Change to Sentence case and copy",
+    "boldTip": "Make bold (works in chats and social posts) and copy",
+    "copiedSentence": "Copied in Sentence case!",
+    "copiedBold": "Copied in bold!"
   },
   "stats": {
     "chars": "chars",
@@ -646,5 +650,36 @@
     "corner_rounded": "Rounded",
     "corner_soft": "Soft",
     "corner_sharp": "Sharp"
+  },
+  "sensitive": {
+    "group": "SENSITIVE DATA",
+    "maskTitle": "Hide secrets on cards",
+    "maskDesc": "Tokens, API keys, private keys and card numbers show as •••• until you click Show. Copying and pasting still use the real text.",
+    "eraseTitle": "Erase secrets automatically",
+    "eraseDesc": "Unpinned items with a secret are deleted this long after you copy them.",
+    "eraseNever": "Never",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 hour",
+    "badge": "Secret · {kind}",
+    "show": "Show",
+    "hide": "Hide"
+  },
+  "chips": {
+    "group": "Quick copy",
+    "copyTip": "Copy {kind}: {value}",
+    "otp": "code",
+    "email": "email",
+    "phone": "phone number",
+    "url": "link"
+  },
+  "pinFolders": {
+    "bar": "Pinned folders",
+    "all": "All",
+    "new": "New folder",
+    "namePlaceholder": "Folder name",
+    "delete": "Delete folder",
+    "deleteConfirm": "Click again to delete the folder (pins stay)",
+    "deleteShort": "Delete?",
+    "moveTo": "Folder"
   }
 }

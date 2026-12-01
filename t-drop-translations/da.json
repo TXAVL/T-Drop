@@ -957,7 +957,11 @@
     "copiedLower": "Tekst med små bogstaver er kopieret!",
     "copiedTitle": "Tekst med Hvert Ord Med Stort er kopieret!",
     "copiedCamel": "Tekst i camelCase er kopieret!",
-    "copiedClean": "Mellemrum er ryddet, og teksten er kopieret!"
+    "copiedClean": "Mellemrum er ryddet, og teksten er kopieret!",
+    "sentenceTip": "Skift til sætningsstørrelse og kopier",
+    "boldTip": "Gør fed (virker i chats og sociale medier) og kopier",
+    "copiedSentence": "Kopieret med sætningsstørrelse!",
+    "copiedBold": "Kopieret med fed!"
   },
   "stats": {
     "chars": "tegn",
@@ -1252,5 +1256,36 @@
     "corner_rounded": "Rund",
     "corner_soft": "Blød",
     "corner_sharp": "Skarp"
+  },
+  "sensitive": {
+    "group": "FØLSOMME DATA",
+    "maskTitle": "Skjul hemmeligheder på kort",
+    "maskDesc": "Tokens, API-nøgler, private nøgler og kortnumre vises som ••••, indtil du klikker på Vis. Kopiering og indsætning bruger stadig den faktiske tekst.",
+    "eraseTitle": "Slet hemmeligheder automatisk",
+    "eraseDesc": "Ikke-fastgjorte elementer med hemmeligheder slettes efter denne tid efter kopiering.",
+    "eraseNever": "Aldrig",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 time",
+    "badge": "Hemmelig · {kind}",
+    "show": "Vis",
+    "hide": "Skjul"
+  },
+  "chips": {
+    "group": "Hurtig kopiering",
+    "copyTip": "Kopier {kind}: {value}",
+    "otp": "kode",
+    "email": "e-mail",
+    "phone": "telefonnummer",
+    "url": "link"
+  },
+  "pinFolders": {
+    "bar": "Fastgjorte mapper",
+    "all": "Alle",
+    "new": "Ny mappe",
+    "namePlaceholder": "Mappenavn",
+    "delete": "Slet mappe",
+    "deleteConfirm": "Klik igen for at slette mappen (fastgjorte elementer bevares)",
+    "deleteShort": "Slet?",
+    "moveTo": "Mappe"
   }
 }

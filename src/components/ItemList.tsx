@@ -9,9 +9,10 @@
  * dragged over the panel so the edge-hover hook knows not to close mid-drag.
  */
 import { AnimatePresence, motion } from 'framer-motion'
-import { useRef, useEffect, useLayoutEffect, useState, useCallback } from 'react'
+import { useRef, useEffect, useLayoutEffect, useState, useCallback, useMemo } from 'react'
 import { useStore } from '../store/appStore'
 import { useFilteredItems } from '../hooks/useFilteredItems'
+import { PinFolderBar } from './PinFolderBar'
 import { ClipboardItemCard } from './ClipboardItem'
 import { EmptyState } from './EmptyState'
 import { ChevronDownIcon, PinFillIcon } from './icons'
@@ -275,7 +276,17 @@ export function ItemList() {
   // Mounting all (up to 250) heavy cards at once is what made opening the
   // panel / switching filters hitch. Render one page, grow as the user nears
   // the end of the scroll range.
-  const visiblePinned = pinnedCollapsed ? [] : pinned
+  const pinFolders = useStore((s) => s.settings.pinFolders) ?? []
+  const pinFolderFilter = useStore((s) => s.pinFolderFilter)
+  const knownFolder = (id?: string) => !!id && pinFolders.some((f) => f.id === id)
+  const activeFolder = pinFolderFilter && knownFolder(pinFolderFilter) ? pinFolderFilter : null
+  const folderCounts = useMemo(() => {
+    const c: Record<string, number> = { '': pinned.length }
+    for (const it of pinned) if (it.folder) c[it.folder] = (c[it.folder] ?? 0) + 1
+    return c
+  }, [pinned])
+  const filedPinned = activeFolder ? pinned.filter((it) => it.folder === activeFolder) : pinned
+  const visiblePinned = pinnedCollapsed ? [] : filedPinned
   const visibleTotal = visiblePinned.length + recent.length
   const [renderLimit, setRenderLimit] = useState(RENDER_PAGE)
   // Reset only on a new search: filter tabs restore their own scroll offset,
@@ -527,6 +538,24 @@ export function ItemList() {
                   </button>
                 </div>
               </div>
+              {!pinnedCollapsed && (
+                <PinFolderBar
+                  folders={pinFolders}
+                  counts={folderCounts}
+                  active={activeFolder}
+                  onSelect={(id) => useStore.getState().setPinFolderFilter(id)}
+                  onCreate={(name, color) => {
+                    const id = `f-${Date.now().toString(36)}`
+                    void useStore.getState().patchSettings({ pinFolders: [...pinFolders, { id, name, color }] })
+                  }}
+                  onDelete={(id) => {
+                    const st = useStore.getState()
+                    if (st.pinFolderFilter === id) st.setPinFolderFilter(null)
+                    void st.patchSettings({ pinFolders: pinFolders.filter((f) => f.id !== id) })
+                    for (const it of pinned) if (it.folder === id) void st.setItemMeta(it.id, { folder: null })
+                  }}
+                />
+              )}
               {shownPinned.map((it) => {
                 quickCounter++
                 const qIndex = quickCounter <= 9 ? quickCounter : undefined

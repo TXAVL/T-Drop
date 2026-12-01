@@ -267,7 +267,11 @@
     "copiedLower": "Textul cu minuscule a fost copiat!",
     "copiedTitle": "Textul cu inițiale majuscule a fost copiat!",
     "copiedCamel": "Textul în camelCase a fost copiat!",
-    "copiedClean": "Spațiile au fost curățate și textul a fost copiat!"
+    "copiedClean": "Spațiile au fost curățate și textul a fost copiat!",
+    "sentenceTip": "Convertește la format propoziție și copiază",
+    "boldTip": "Îngroașă textul (funcționează în chat și rețele) și copiază",
+    "copiedSentence": "Copiat cu majusculă la început!",
+    "copiedBold": "Copiat îngroșat!"
   },
   "stats": {
     "chars": "caractere",
@@ -587,5 +591,36 @@
     "corner_rounded": "Rotunjit",
     "corner_soft": "Suav",
     "corner_sharp": "Fierbinte"
+  },
+  "sensitive": {
+    "group": "DATE SENSIBILE",
+    "maskTitle": "Ascunde secretele pe carduri",
+    "maskDesc": "Tokenurile, cheile API, cheile private și numerele de card apar ca •••• până când apeși Afișează. Copierea și lipirea folosesc în continuare textul real.",
+    "eraseTitle": "Șterge secretele automat",
+    "eraseDesc": "Elementele nefixate care conțin un secret sunt șterse la acest interval după copiere.",
+    "eraseNever": "Niciodată",
+    "eraseMinutes": "{n} min",
+    "eraseHour": "1 oră",
+    "badge": "Confidențial · {kind}",
+    "show": "Afișează",
+    "hide": "Ascunde"
+  },
+  "chips": {
+    "group": "Copiere rapidă",
+    "copyTip": "Copiază {kind}: {value}",
+    "otp": "cod",
+    "email": "email",
+    "phone": "număr de telefon",
+    "url": "link"
+  },
+  "pinFolders": {
+    "bar": "Dosare fixate",
+    "all": "Toate",
+    "new": "Dosar nou",
+    "namePlaceholder": "Nume dosar",
+    "delete": "Șterge dosarul",
+    "deleteConfirm": "Apasă din nou pentru a șterge dosarul (elementele fixate rămân)",
+    "deleteShort": "Ștergi?",
+    "moveTo": "Dosar"
   }
 }

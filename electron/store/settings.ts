@@ -6,7 +6,7 @@
  * defaults so a bad field never takes the whole app down.
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
-import { DEFAULT_SETTINGS, isAccentColor, isColorMode, isCornerStyle, isThemePreset, isUpdateMode, normalizeHoverOpenDelay, type Settings } from '../../shared/types'
+import { DEFAULT_SETTINGS, normalizePinFolders, isAccentColor, isColorMode, isCornerStyle, isThemePreset, isUpdateMode, normalizeHoverOpenDelay, type Settings } from '../../shared/types'
 import { PATHS } from './paths'
 
 let cache: Settings | null = null
@@ -34,6 +34,9 @@ function merge(base: Settings, patch: Partial<Settings>): Settings {
   if (!isCornerStyle(out.cornerStyle)) {
     out.cornerStyle = 'rounded'
   }
+  if (typeof out.sensitiveMask !== 'boolean') out.sensitiveMask = true
+  out.pinFolders = normalizePinFolders(out.pinFolders)
+  out.sensitiveEraseMinutes = Math.min(1440, Math.max(0, Math.round(Number(out.sensitiveEraseMinutes) || 0)))
   if (out.appFilterMode !== 'exclude' && out.appFilterMode !== 'include') {
     out.appFilterMode = 'exclude'
   }
