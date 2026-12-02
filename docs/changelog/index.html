@@ -557,7 +557,7 @@
         <div class="release-date">27/11/2026</div>
       </div>
       <p class="release-summary" data-i18n="v037.summary">
-        Thêm 5 bộ giao diện mới (tổng 11 bộ), màu nhấn tùy chọn, kiểu bo góc và hộp thoại Ủng hộ thiết kế mới; sửa triệt để lỗi mất focus bàn phím, lỗi không gõ được vào ô Lọc ứng dụng, tương phản chữ ở chế độ Sáng (Light Mode), lỗi sao chép liên tiếp và thiết bị âm thanh, cùng các mốc dọn dẹp 48 giờ – 30 ngày.
+        Thêm 5 bộ giao diện mới (tổng 11 bộ), màu nhấn tùy chọn, kiểu bo góc và hộp thoại Ủng hộ thiết kế mới; bảo vệ dữ liệu nhạy cảm, chip sao chép nhanh và thư mục cho mục đã ghim; các nút đổi kiểu chữ hoạt động thật; sửa triệt để lỗi mất focus bàn phím, lỗi không gõ được vào ô Lọc ứng dụng, tương phản chữ ở chế độ Sáng (Light Mode), lỗi sao chép liên tiếp và thiết bị âm thanh, cùng các mốc dọn dẹp 48 giờ – 30 ngày.
       </p>
 
       <div class="change-group">
@@ -594,6 +594,34 @@
           <div class="change-content">
             <h3 data-i18n="v037.feat5.title">Thêm các mốc dọn dẹp lịch sử từ 48 giờ đến 30 ngày</h3>
             <p data-i18n="v037.feat5.desc">Bổ sung các tùy chọn dọn dẹp 48 giờ, 72 giờ, 7 ngày, 14 ngày và 30 ngày trong menu Dọn dẹp, đầy đủ trên cả 31 ngôn ngữ.</p>
+          </div>
+        </div>
+        <div class="change-item">
+          <span class="badge new" data-i18n="badge.new">Mới</span>
+          <div class="change-content">
+            <h3 data-i18n="v037.feat6.title">Bảo vệ dữ liệu nhạy cảm: che token, API key, khóa riêng và số thẻ</h3>
+            <p data-i18n="v037.feat6.desc">T-Drop tự nhận ra token GitHub, API key (OpenAI, Anthropic, Groq, Google, AWS, Stripe...), token Discord / Slack / Telegram, JWT, khóa riêng và số thẻ ngân hàng hợp lệ, rồi che bằng dấu •••• trên thẻ. Bấm Hiện để xem trong 8 giây; sao chép và dán vẫn dùng nội dung thật. Có thể bật tự xóa mục chưa ghim chứa thông tin bí mật sau 5, 15 hoặc 60 phút trong Cài đặt → Hành vi.</p>
+          </div>
+        </div>
+        <div class="change-item">
+          <span class="badge new" data-i18n="badge.new">Mới</span>
+          <div class="change-content">
+            <h3 data-i18n="v037.feat7.title">Chip thông minh: sao chép nhanh mã OTP, email, số điện thoại, liên kết</h3>
+            <p data-i18n="v037.feat7.desc">Dưới mỗi thẻ chữ, T-Drop tách sẵn mã xác thực (OTP), email, số điện thoại và liên kết thành các chip nhỏ. Bấm một chip là sao chép đúng phần đó, không cần bôi đen. Ngày, giờ và số tiền không bị nhầm thành mã.</p>
+          </div>
+        </div>
+        <div class="change-item">
+          <span class="badge new" data-i18n="badge.new">Mới</span>
+          <div class="change-content">
+            <h3 data-i18n="v037.feat8.title">Thư mục cho mục đã ghim</h3>
+            <p data-i18n="v037.feat8.desc">Gom các mục đã ghim vào thư mục có tên và màu riêng (Công việc, Mật khẩu Wi-Fi, Code...). Tạo thư mục bằng nút + ở đầu mục Đã ghim, lọc nhanh theo thư mục, và chuyển một mục vào thư mục bằng menu chuột phải. Xóa thư mục không làm mất mục đã ghim bên trong.</p>
+          </div>
+        </div>
+        <div class="change-item">
+          <span class="badge fixed" data-i18n="badge.fixed">Sửa lỗi</span>
+          <div class="change-content">
+            <h3 data-i18n="v037.feat9.title">Các nút đổi kiểu chữ hoạt động thật, thêm Viết hoa đầu câu và In đậm</h3>
+            <p data-i18n="v037.feat9.desc">Các nút IN HOA, thường, Hoa Đầu Từ, camelCase và nút Aa trên thẻ giờ đổi trực tiếp nội dung thẻ (trước đây chỉ chép vào clipboard nên nhìn như không làm gì). Nút Aa xoay vòng IN HOA → thường → Viết hoa đầu câu → Hoa Đầu Từ. Thêm nút Sentence case và 𝐁𝐨𝐥𝐝 (in đậm bằng ký tự Unicode, dán được vào tin nhắn và mạng xã hội, giữ nguyên dấu tiếng Việt).</p>
           </div>
         </div>
       </div>
@@ -1795,7 +1823,7 @@
     const translations = {
       vi: {
         'nav.download': 'Tải về v0.3.7',
-        'v037.summary': 'Thêm 5 bộ giao diện mới (tổng 11 bộ), màu nhấn tùy chọn, kiểu bo góc và hộp thoại Ủng hộ thiết kế mới; sửa triệt để lỗi mất focus bàn phím, lỗi không gõ được vào ô Lọc ứng dụng, tương phản chữ ở chế độ Sáng (Light Mode), lỗi sao chép liên tiếp và thiết bị âm thanh, cùng các mốc dọn dẹp 48 giờ – 30 ngày.',
+        'v037.summary': 'Thêm 5 bộ giao diện mới (tổng 11 bộ), màu nhấn tùy chọn, kiểu bo góc và hộp thoại Ủng hộ thiết kế mới; bảo vệ dữ liệu nhạy cảm, chip sao chép nhanh và thư mục cho mục đã ghim; các nút đổi kiểu chữ hoạt động thật; sửa triệt để lỗi mất focus bàn phím, lỗi không gõ được vào ô Lọc ứng dụng, tương phản chữ ở chế độ Sáng (Light Mode), lỗi sao chép liên tiếp và thiết bị âm thanh, cùng các mốc dọn dẹp 48 giờ – 30 ngày.',
         'v037.feat1.title': '5 bộ giao diện mới (11 bộ), màu nhấn & kiểu bo góc',
         'v037.feat1.desc': 'Bổ sung Hồng ngọc đêm (Crimson Noir), Chanh neon (Cyber Lime), Sương oải hương (Lavender Haze), Cà phê sữa (Mocha Latte) và Than chì (Graphite) — nâng tổng số lên 11 bộ giao diện (đều có đủ Sáng & Tối). Thêm tùy chỉnh màu nhấn riêng, kiểu bo góc (Tròn / Vừa / Vuông) trong Cài đặt → Giao diện và thiết kế lại hộp thoại Ủng hộ.',
         'v037.feat2.title': 'Sửa lỗi mất focus bàn phím & không nhập được vào ô Lọc ứng dụng',
@@ -1806,6 +1834,14 @@
         'v037.feat4.desc': 'Không còn bỏ sót nội dung khi bạn sao chép nhanh hai lần liên tiếp lúc lần trước đang xử lý. Khi tai nghe bị rút đột ngột hoặc thiết bị âm thanh gặp lỗi, T-Drop tự dừng thử lại trong 15 giây thay vì lặp lỗi liên tục gây nặng máy.',
         'v037.feat5.title': 'Thêm các mốc dọn dẹp lịch sử từ 48 giờ đến 30 ngày',
         'v037.feat5.desc': 'Bổ sung các tùy chọn dọn dẹp 48 giờ, 72 giờ, 7 ngày, 14 ngày và 30 ngày trong menu Dọn dẹp, đầy đủ trên cả 31 ngôn ngữ.',
+        'v037.feat6.title': 'Bảo vệ dữ liệu nhạy cảm: che token, API key, khóa riêng và số thẻ',
+        'v037.feat6.desc': 'T-Drop tự nhận ra token GitHub, API key (OpenAI, Anthropic, Groq, Google, AWS, Stripe...), token Discord / Slack / Telegram, JWT, khóa riêng và số thẻ ngân hàng hợp lệ, rồi che bằng dấu •••• trên thẻ. Bấm Hiện để xem trong 8 giây; sao chép và dán vẫn dùng nội dung thật. Có thể bật tự xóa mục chưa ghim chứa thông tin bí mật sau 5, 15 hoặc 60 phút trong Cài đặt → Hành vi.',
+        'v037.feat7.title': 'Chip thông minh: sao chép nhanh mã OTP, email, số điện thoại, liên kết',
+        'v037.feat7.desc': 'Dưới mỗi thẻ chữ, T-Drop tách sẵn mã xác thực (OTP), email, số điện thoại và liên kết thành các chip nhỏ. Bấm một chip là sao chép đúng phần đó, không cần bôi đen. Ngày, giờ và số tiền không bị nhầm thành mã.',
+        'v037.feat8.title': 'Thư mục cho mục đã ghim',
+        'v037.feat8.desc': 'Gom các mục đã ghim vào thư mục có tên và màu riêng (Công việc, Mật khẩu Wi-Fi, Code...). Tạo thư mục bằng nút + ở đầu mục Đã ghim, lọc nhanh theo thư mục, và chuyển một mục vào thư mục bằng menu chuột phải. Xóa thư mục không làm mất mục đã ghim bên trong.',
+        'v037.feat9.title': 'Các nút đổi kiểu chữ hoạt động thật, thêm Viết hoa đầu câu và In đậm',
+        'v037.feat9.desc': 'Các nút IN HOA, thường, Hoa Đầu Từ, camelCase và nút Aa trên thẻ giờ đổi trực tiếp nội dung thẻ (trước đây chỉ chép vào clipboard nên nhìn như không làm gì). Nút Aa xoay vòng IN HOA → thường → Viết hoa đầu câu → Hoa Đầu Từ. Thêm nút Sentence case và 𝐁𝐨𝐥𝐝 (in đậm bằng ký tự Unicode, dán được vào tin nhắn và mạng xã hội, giữ nguyên dấu tiếng Việt).',
         'v036.summary': 'Hệ thống bộ giao diện Neo cùng chế độ Sáng / Tối / Theo máy có xem trước hoạt ảnh trực tiếp, chỉnh sửa văn bản ngay trên thẻ, ghim giữ kệ luôn mở, chọn nhiều thẻ để dán gộp 1 lần và cửa sổ "Có gì mới" riêng biệt mỗi khi lên bản mới.',
         'v036.demo.md': '1. Markdown & Sửa trực tiếp',
         'v036.demo.mp': '2. Ghim kệ & Dán gộp nhiều thẻ',
@@ -2040,7 +2076,7 @@
       },
       en: {
         'nav.download': 'Download v0.3.7',
-        'v037.summary': '5 new themes (11 total), custom accent color, corner styles, and a redesigned Donate modal; fixes keyboard focus dropping while typing, App Filter input focus, Light Mode text contrast, rapid back-to-back copies, audio device errors, plus 48h–30d Clear options.',
+        'v037.summary': '5 new themes (11 total), custom accent color, corner styles and a redesigned Donate modal; a sensitive data guard, smart copy chips and folders for pinned items; case tools that really work; fixes keyboard focus dropping while typing, App Filter input focus, Light Mode text contrast, rapid back-to-back copies and audio device errors, plus 48h–30d Clear options.',
         'v037.feat1.title': '5 New Themes (11 Total), Custom Accent & Corner Styles',
         'v037.feat1.desc': 'Added Crimson Noir, Cyber Lime, Lavender Haze, Mocha Latte, and Graphite — bringing the catalog to 11 presets (each with Light & Dark modes). Added custom accent color, corner styles (Rounded / Soft / Sharp) in Settings → Appearance, and a redesigned Donate modal.',
         'v037.feat2.title': 'Fixed Keyboard Focus Loss & App Filter Input',
@@ -2051,6 +2087,14 @@
         'v037.feat4.desc': 'A copy arriving while a previous read is still finishing is no longer dropped. When a headset is unplugged or an audio device resets, T-Drop now pauses sounds safely for 15s instead of retrying endlessly.',
         'v037.feat5.title': '48 Hours to 30 Days Clear Menu Options',
         'v037.feat5.desc': 'Added 48 hours, 72 hours, 7 days, 14 days, and 30 days options to the Clear menu across all 31 languages.',
+        'v037.feat6.title': 'Sensitive Data Guard: Hide Tokens, API Keys, Private Keys & Card Numbers',
+        'v037.feat6.desc': 'T-Drop recognizes GitHub tokens, API keys (OpenAI, Anthropic, Groq, Google, AWS, Stripe and more), Discord / Slack / Telegram tokens, JWTs, private keys and valid card numbers, and masks them with •••• on the card. Click Show to reveal one for 8 seconds; copying and pasting still use the real text. Optionally erase unpinned secrets after 5, 15 or 60 minutes in Settings → Behaviour.',
+        'v037.feat7.title': 'Smart Chips: One-Click Copy of Codes, Emails, Phone Numbers & Links',
+        'v037.feat7.desc': 'Under each text card, T-Drop pulls out one-time codes, email addresses, phone numbers and links as small chips. Click a chip to copy just that part, no selecting needed. Dates, times and prices are not mistaken for codes.',
+        'v037.feat8.title': 'Folders for Pinned Items',
+        'v037.feat8.desc': 'Group pinned items into named, colored folders (Work, Wi-Fi passwords, Code...). Create a folder with the + button at the top of the Pinned section, filter by folder in one click, and file an item with the right-click menu. Deleting a folder never deletes the pins inside it.',
+        'v037.feat9.title': 'Case Tools Now Really Change the Card, plus Sentence Case & Bold',
+        'v037.feat9.desc': 'The UPPER, lower, Title Case, camelCase buttons and the Aa button on a card now change the card itself (they only copied before, so nothing seemed to happen). Aa cycles UPPER → lower → Sentence → Title. Added Sentence case and 𝐁𝐨𝐥𝐝 (Unicode bold that pastes into chats and social posts, keeping Vietnamese accents).',
         'v036.summary': 'Curated shelf themes with System / Light / Dark modes and a live animated preview, inline editing on copied text cards, Pin Shelf Open, multi-card batch paste, and a dedicated "What\'s New" window on updates.',
         'v036.demo.md': '1. Markdown & Inline Edit',
         'v036.demo.mp': '2. Pin Shelf & Multi-Paste',
